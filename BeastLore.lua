@@ -293,6 +293,48 @@ local function logHidden(tooltip, data)
         tostring(inInstance), tostring(instanceType), tostring(combat), tostring(BLP.IsSecret(text)))
 end
 
+-- Tameable beasts the database lists for a zone, with what they teach: { beast, npcId }.
+function Lore.ZoneBeasts(zone)
+    local out = {}
+    if type(zone) ~= "string" or zone == "" then return out end
+    for npcId, b in pairs(BLP.Beasts) do
+        for _, z in ipairs(b.zones or {}) do
+            if z == zone then out[#out + 1] = { npcId = npcId, beast = b } break end
+        end
+    end
+    table.sort(out, function(a, b)
+        local la, lb = a.beast.minLevel or 0, b.beast.minLevel or 0
+        if la ~= lb then return la < lb end
+        return a.beast.name < b.beast.name
+    end)
+    return out
+end
+
+local lastZoneList = 0
+function Lore.PrintZoneBeasts(zone)
+    zone = zone or BLP.Plain(GetRealZoneText and GetRealZoneText()) or BLP.Plain(GetZoneText and GetZoneText())
+    if type(zone) ~= "string" or zone == "" then
+        if not Lore.hiddenNotice then Lore.hiddenNotice = true BLP.Print(L.HIDDEN_HERE) end
+        return
+    end
+    local now = time()
+    if now - lastZoneList < 20 then return end -- one list per pull, not per cast
+    lastZoneList = now
+    local list = Lore.ZoneBeasts(zone)
+    if #list == 0 then BLP.Print(L.HIDDEN_NONE:format(zone)) return end
+    BLP.Print(L.HIDDEN_LIST:format(zone))
+    for _, e in ipairs(list) do
+        local b, parts = e.beast, {}
+        for _, t in ipairs(b.teaches or {}) do
+            local st = BLP.Status(t.ability, t.rank)
+            parts[#parts + 1] = (st and (BLP.DotString(st) .. " ") or "") .. BLP.AbilityName(t.ability) .. " " .. L.RANK:format(t.rank)
+        end
+        local lvl = b.minLevel and (b.maxLevel and b.maxLevel ~= b.minLevel and (b.minLevel .. "-" .. b.maxLevel) or tostring(b.minLevel)) or "?"
+        DEFAULT_CHAT_FRAME:AddMessage(("   %s (%s): %s"):format(b.name, lvl,
+            #parts > 0 and table.concat(parts, ", ") or L.NO_DATA))
+    end
+end
+
 local function process(tooltip, data, knownGUID, isRecheck)
     if not BLP.isHunter or not BLP.db then return end
     local guid = knownGUID or tooltipGUID(tooltip, data)
@@ -394,11 +436,11 @@ BLP.OnInit(function()
         spellId = BLP.Plain(spellId)
         if spellId == BEAST_LORE_SPELL then
             Lore.lastCast = { time = time(), npcId = BLP.NpcIdFromGUID(BLP.SafeUnitGUID("target")) }
-            -- The game hides the beast from addons here (secret values): say so once per session.
+            -- The game hides the beast from addons here (secret values): list this zone's beasts
+            -- from the database instead (the zone name is not hidden).
             local ok, raw = pcall(UnitGUID, "target")
-            if not Lore.lastCast.npcId and ok and raw ~= nil and BLP.IsSecret(raw) and not Lore.hiddenNotice then
-                Lore.hiddenNotice = true
-                BLP.Print(L.HIDDEN_HERE)
+            if not Lore.lastCast.npcId and ok and raw ~= nil and BLP.IsSecret(raw) then
+                Lore.PrintZoneBeasts()
             end
         end
     end)

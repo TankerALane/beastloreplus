@@ -50,8 +50,9 @@ turns yellow only after Beast Training has shown that ability once; until then i
 ## Known limits
 
 - Where the game hides units from addons (its "secret values", for example inside some instances),
-  the tooltip text and the beast's ID cannot be read, so nothing can be added there. Casting Beast
-  Lore in such a place prints a one-time note. Everything works again outside.
+  the tooltip text and the beast's ID cannot be read, so the tooltip cannot be filled in there.
+  Casting Beast Lore in such a place lists the dungeon's tameable beasts from the database in chat
+  instead (the Ability Finder's "Current zone" filter works there too). Everything works again outside.
 
 ## Commands
 

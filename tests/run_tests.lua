@@ -435,6 +435,17 @@ do
         "Creature-0-1-1-1-30-00000011", false)
     check(not loreComing.has("Pet Abilities"), "waits when the game's Beast Lore lines are still to be drawn")
 
+    -- Hidden beasts (instances): list the zone's beasts from the database instead.
+    local wc = BLP.Lore.ZoneBeasts("Wailing Caverns")
+    check(#wc >= 1, "Wailing Caverns beasts listed (" .. #wc .. ")")
+    for i = 2, #wc do check((wc[i - 1].beast.minLevel or 0) <= (wc[i].beast.minLevel or 0), "zone list sorted by level") end
+    local printed = {}
+    local realAdd = DEFAULT_CHAT_FRAME.AddMessage
+    DEFAULT_CHAT_FRAME.AddMessage = function(_, m) printed[#printed + 1] = m end
+    BLP.Lore.PrintZoneBeasts("Wailing Caverns")
+    DEFAULT_CHAT_FRAME.AddMessage = realAdd
+    check(#printed == #wc + 1 and printed[1]:find("Wailing Caverns", 1, true), "zone list printed with a header")
+
     -- Family remembered per NPC: hovering again works even when the game gives no family.
     UnitCreatureFamily = function() return nil end
     local again = mockTip("TipG", { "Mottled Screecher", "Level 16" })
