@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.0.4 (2026-11-29)
 
 - Where the game hides units from addons (secret values, e.g. inside some instances), Beast Lore Plus
   cannot tell which beast you target. Casting Beast Lore there now lists the tameable beasts the
   database has for that dungeon, with what each teaches and your status dots. The diagnostic log
   records it, and `/blp debug` shows what is hidden.
+- Data: Elder Gray Bear (Swipe 2), Wildthorn Venomspitter (Web 2) and Bloodwing Bat (Sonic Blast 2)
+  confirmed in game, plus four more tames matching the data. Beast Lore lines bundled for 63 beasts in
+  9 families (adds Bat, Raptor and Spider).
 
 ## 1.0.3 (2026-11-21)
 

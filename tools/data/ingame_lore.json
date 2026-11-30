@@ -1,5 +1,189 @@
 {
   "beasts": {
+    "1015": {
+      "family": "Raptor",
+      "lines": [],
+      "tameable": true
+    },
+    "1111": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
+    "1400": {
+      "family": "Crocolisk",
+      "lines": [],
+      "tameable": true
+    },
+    "1417": {
+      "family": "Crocolisk",
+      "lines": [],
+      "tameable": true
+    },
+    "1554": {
+      "family": "Bat",
+      "lines": [],
+      "tameable": true
+    },
+    "1765": {
+      "family": "Wolf",
+      "lines": [],
+      "tameable": true
+    },
+    "1815": {
+      "family": "Bear",
+      "lines": [],
+      "tameable": true
+    },
+    "1860": {
+      "family": "Voidwalker",
+      "lines": [],
+      "tameable": true
+    },
+    "2348": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
+    "2349": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
+    "2350": {
+      "family": "Spider",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "name": "Forest Moss Creeper",
+      "tameable": true
+    },
+    "2351": {
+      "family": "Bear",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
+      "name": "Gray Bear",
+      "tameable": true
+    },
+    "2354": {
+      "family": "Bear",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
+      "name": "Vicious Gray Bear",
+      "tameable": true
+    },
+    "2356": {
+      "family": "Bear",
+      "lines": [],
+      "tameable": true
+    },
+    "2384": {
+      "family": "Cat",
+      "lines": [],
+      "tameable": true
+    },
+    "2385": {
+      "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "name": "Feral Mountain Lion",
+      "tameable": true
+    },
+    "2408": {
+      "family": "Turtle",
+      "lines": [],
+      "tameable": true
+    },
+    "2559": {
+      "family": "Raptor",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "name": "Highland Strider",
+      "tameable": true
+    },
+    "2560": {
+      "family": "Raptor",
+      "lines": [],
+      "tameable": true
+    },
+    "2561": {
+      "family": "Raptor",
+      "lines": [],
+      "tameable": true
+    },
+    "2563": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
+    "2565": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
+    "2578": {
+      "family": "Carrion Bird",
+      "lines": [],
+      "tameable": true
+    },
+    "2579": {
+      "family": "Carrion Bird",
+      "lines": [],
+      "tameable": true
+    },
+    "260803": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
+    "260804": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
+    "260809": {
+      "family": "Turtle",
+      "lines": [],
+      "tameable": true
+    },
+    "264079": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
+    "264081": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
+    "264082": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
+    "264083": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
+    "277881": {
+      "family": "Bat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fungus, Fruit"
+      ],
+      "name": "Bloodwing Bat",
+      "tameable": true
+    },
     "2956": {
       "family": "Tallstrider",
       "lines": [
@@ -53,11 +237,26 @@
       ],
       "tameable": true
     },
+    "3226": {
+      "family": "Scorpid",
+      "lines": [],
+      "tameable": true
+    },
     "3239": {
       "lines": [],
       "tameable": false
     },
+    "3244": {
+      "family": "Tallstrider",
+      "lines": [],
+      "tameable": true
+    },
     "3245": {
+      "family": "Tallstrider",
+      "lines": [],
+      "tameable": true
+    },
+    "3246": {
       "family": "Tallstrider",
       "lines": [],
       "tameable": true
@@ -75,6 +274,16 @@
         "Specialization: Default",
         "Diet: Meat"
       ],
+      "tameable": true
+    },
+    "3255": {
+      "family": "Raptor",
+      "lines": [],
+      "tameable": true
+    },
+    "3256": {
+      "family": "Raptor",
+      "lines": [],
       "tameable": true
     },
     "3424": {
@@ -98,6 +307,26 @@
       "name": "Flatland Prowler",
       "tameable": true
     },
+    "3630": {
+      "family": "Wind Serpent",
+      "lines": [],
+      "tameable": true
+    },
+    "3631": {
+      "family": "Wind Serpent",
+      "lines": [],
+      "tameable": true
+    },
+    "3632": {
+      "family": "Raptor",
+      "lines": [],
+      "tameable": true
+    },
+    "3633": {
+      "family": "Raptor",
+      "lines": [],
+      "tameable": true
+    },
     "3810": {
       "family": "Bear",
       "lines": [
@@ -112,6 +341,11 @@
       "name": "Elder Shadowhorn Stag",
       "tameable": false
     },
+    "3819": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
     "3820": {
       "family": "Spider",
       "lines": [],
@@ -125,9 +359,28 @@
       ],
       "name": "Ghostpaw Alpha",
       "tameable": true
+    },
+    "4128": {
+      "family": "Hyena",
+      "lines": [],
+      "tameable": true
+    },
+    "4129": {
+      "family": "Hyena",
+      "lines": [],
+      "tameable": true
+    },
+    "417": {
+      "family": "Felhunter",
+      "lines": [],
+      "tameable": true
     }
   },
   "families": {
+    "Bat": [
+      "Specialization: Default",
+      "Diet: Fungus, Fruit"
+    ],
     "Bear": [
       "Specialization: Default",
       "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
@@ -139,6 +392,14 @@
     "Cat": [
       "Specialization: Default",
       "Diet: Meat, Fish"
+    ],
+    "Raptor": [
+      "Specialization: Default",
+      "Diet: Meat"
+    ],
+    "Spider": [
+      "Specialization: Default",
+      "Diet: Meat"
     ],
     "Tallstrider": [
       "Specialization: Default",

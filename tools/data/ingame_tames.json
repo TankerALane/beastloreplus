@@ -13,6 +13,13 @@
     {"npcId": 3254, "name": "Sunscale Lashtail", "level": 12, "zone": "The Barrens", "teaches": [], "date": "2026-11-21", "by": "Austin (Tarahawk), addon dev build, client 71037"},
     {"npcId": 2959, "name": "Prairie Stalker", "level": 8, "zone": "Mulgore", "teaches": [{"ability": "bite", "rank": 1}], "date": "2026-11-21", "by": "Austin (Tarahawk), addon dev build, client 71037"},
     {"npcId": 2970, "name": "Swoop", "level": 7, "zone": "Mulgore", "teaches": [{"ability": "claw", "rank": 1}], "date": "2026-11-21", "by": "Austin (Tarahawk), addon dev build, client 71037"},
-    {"npcId": 3825, "name": "Ghostpaw Alpha", "level": 27, "zone": "Ashenvale", "teaches": [{"ability": "bite", "rank": 4}, {"ability": "furious_howl", "rank": 2}], "date": "2026-11-21", "by": "Austin (Tarahawk), addon dev build, client 71037"}
+    {"npcId": 3825, "name": "Ghostpaw Alpha", "level": 27, "zone": "Ashenvale", "teaches": [{"ability": "bite", "rank": 4}, {"ability": "furious_howl", "rank": 2}], "date": "2026-11-21", "by": "Austin (Tarahawk), addon dev build, client 71037"},
+    {"npcId": 277881, "name": "Bloodwing Bat", "level": 26, "zone": "Hillsbrad Foothills", "teaches": [{"ability": "sonic_blast", "rank": 2}], "date": "2026-11-29", "by": "Austin (Tarahawk), addon dev build, client 71139"},
+    {"npcId": 2385, "name": "Feral Mountain Lion", "level": 28, "zone": "Hillsbrad Foothills", "teaches": [{"ability": "cower", "rank": 3}], "date": "2026-11-29", "by": "Austin (Tarahawk), addon dev build, client 71139"},
+    {"npcId": 2356, "name": "Elder Gray Bear", "level": 25, "zone": "Hillsbrad Foothills", "teaches": [{"ability": "swipe", "rank": 2}], "date": "2026-11-29", "by": "Austin (Tarahawk), addon dev build, client 71139"},
+    {"npcId": 2351, "name": "Gray Bear", "level": 22, "zone": "Hillsbrad Foothills", "teaches": [{"ability": "claw", "rank": 3}], "date": "2026-11-29", "by": "Austin (Tarahawk), addon dev build, client 71139"},
+    {"npcId": 2350, "name": "Forest Moss Creeper", "level": 20, "zone": "Hillsbrad Foothills", "teaches": [{"ability": "bite", "rank": 3}], "date": "2026-11-29", "by": "Austin (Tarahawk), addon dev build, client 71139"},
+    {"npcId": 3820, "name": "Wildthorn Venomspitter", "level": 25, "zone": "Ashenvale", "teaches": [{"ability": "web", "rank": 2}], "date": "2026-11-29", "by": "Austin (Tarahawk), addon dev build, client 71139"},
+    {"npcId": 3810, "name": "Elder Ashenvale Bear", "level": 26, "zone": "Ashenvale", "teaches": [{"ability": "claw", "rank": 4}], "date": "2026-11-29", "by": "Austin (Tarahawk), addon dev build, client 71139"}
   ]
 }

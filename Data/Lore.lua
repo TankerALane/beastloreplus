@@ -5,15 +5,43 @@ local _, BLP = ...
 BLP.LoreData = {
   -- creature family -> Specialization / Diet lines
   families = {
+    ["Bat"] = { "Specialization: Default", "Diet: Fungus, Fruit" },
     ["Bear"] = { "Specialization: Default", "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit" },
     ["Carrion Bird"] = { "Specialization: Default", "Diet: Meat, Fish" },
     ["Cat"] = { "Specialization: Default", "Diet: Meat, Fish" },
+    ["Raptor"] = { "Specialization: Default", "Diet: Meat" },
+    ["Spider"] = { "Specialization: Default", "Diet: Meat" },
     ["Tallstrider"] = { "Specialization: Default", "Diet: Cheese, Fungus, Fruit" },
     ["Wind Serpent"] = { "Specialization: Default", "Diet: Fish, Cheese, Bread" },
     ["Wolf"] = { "Specialization: Default", "Diet: Meat" },
   },
   -- npcId -> { tameable, family, lines }
   beasts = {
+    [417] = { tameable = true, family = "Felhunter" },
+    [1015] = { tameable = true, family = "Raptor" },
+    [1111] = { tameable = true, family = "Spider" },
+    [1400] = { tameable = true, family = "Crocolisk" },
+    [1417] = { tameable = true, family = "Crocolisk" },
+    [1554] = { tameable = true, family = "Bat" },
+    [1765] = { tameable = true, family = "Wolf" },
+    [1815] = { tameable = true, family = "Bear" },
+    [1860] = { tameable = true, family = "Voidwalker" },
+    [2348] = { tameable = true, family = "Spider" },
+    [2349] = { tameable = true, family = "Spider" },
+    [2350] = { tameable = true, family = "Spider", lines = { "Specialization: Default", "Diet: Meat" } },  -- Forest Moss Creeper
+    [2351] = { tameable = true, family = "Bear", lines = { "Specialization: Default", "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit" } },  -- Gray Bear
+    [2354] = { tameable = true, family = "Bear", lines = { "Specialization: Default", "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit" } },  -- Vicious Gray Bear
+    [2356] = { tameable = true, family = "Bear" },
+    [2384] = { tameable = true, family = "Cat" },
+    [2385] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },  -- Feral Mountain Lion
+    [2408] = { tameable = true, family = "Turtle" },
+    [2559] = { tameable = true, family = "Raptor", lines = { "Specialization: Default", "Diet: Meat" } },  -- Highland Strider
+    [2560] = { tameable = true, family = "Raptor" },
+    [2561] = { tameable = true, family = "Raptor" },
+    [2563] = { tameable = true, family = "Spider" },
+    [2565] = { tameable = true, family = "Spider" },
+    [2578] = { tameable = true, family = "Carrion Bird" },
+    [2579] = { tameable = true, family = "Carrion Bird" },
     [2956] = { tameable = true, family = "Tallstrider", lines = { "Specialization: Default", "Diet: Cheese, Fungus, Fruit" } },
     [2957] = { tameable = true, family = "Tallstrider", lines = { "Specialization: Default", "Diet: Cheese, Fungus, Fruit" } },
     [2959] = { tameable = true, family = "Wolf", lines = { "Specialization: Default", "Diet: Meat" } },
@@ -21,16 +49,36 @@ BLP.LoreData = {
     [2970] = { tameable = true, family = "Carrion Bird" },
     [2971] = { tameable = true, family = "Carrion Bird", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
     [3035] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
+    [3226] = { tameable = true, family = "Scorpid" },
     [3239] = { tameable = false },
+    [3244] = { tameable = true, family = "Tallstrider" },
     [3245] = { tameable = true, family = "Tallstrider" },
+    [3246] = { tameable = true, family = "Tallstrider" },
     [3249] = { tameable = true, family = "Wind Serpent", lines = { "Specialization: Default", "Diet: Fish, Cheese, Bread" } },
     [3250] = { tameable = true, lines = { "Specialization: Default", "Diet: Meat" } },
+    [3255] = { tameable = true, family = "Raptor" },
+    [3256] = { tameable = true, family = "Raptor" },
     [3424] = { tameable = true, family = "Wind Serpent", lines = { "Specialization: Default", "Diet: Fish, Cheese, Bread" } },
     [3466] = { tameable = false },
     [3566] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },  -- Flatland Prowler
+    [3630] = { tameable = true, family = "Wind Serpent" },
+    [3631] = { tameable = true, family = "Wind Serpent" },
+    [3632] = { tameable = true, family = "Raptor" },
+    [3633] = { tameable = true, family = "Raptor" },
     [3810] = { tameable = true, family = "Bear", lines = { "Specialization: Default", "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit" } },  -- Elder Ashenvale Bear
     [3818] = { tameable = false },  -- Elder Shadowhorn Stag
+    [3819] = { tameable = true, family = "Spider" },
     [3820] = { tameable = true, family = "Spider" },
     [3825] = { tameable = true, family = "Wolf", lines = { "Specialization: Default", "Diet: Meat" } },  -- Ghostpaw Alpha
+    [4128] = { tameable = true, family = "Hyena" },
+    [4129] = { tameable = true, family = "Hyena" },
+    [260803] = { tameable = true, family = "Spider" },
+    [260804] = { tameable = true, family = "Spider" },
+    [260809] = { tameable = true, family = "Turtle" },
+    [264079] = { tameable = true, family = "Spider" },
+    [264081] = { tameable = true, family = "Spider" },
+    [264082] = { tameable = true, family = "Spider" },
+    [264083] = { tameable = true, family = "Spider" },
+    [277881] = { tameable = true, family = "Bat", lines = { "Specialization: Default", "Diet: Fungus, Fruit" } },  -- Bloodwing Bat
   },
 }
