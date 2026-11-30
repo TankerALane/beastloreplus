@@ -5,6 +5,11 @@
       "lines": [],
       "tameable": true
     },
+    "10581": {
+      "family": "Wind Serpent",
+      "lines": [],
+      "tameable": true
+    },
     "1111": {
       "family": "Spider",
       "lines": [],
@@ -27,7 +32,10 @@
     },
     "1765": {
       "family": "Wolf",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
       "tameable": true
     },
     "1815": {
@@ -40,6 +48,11 @@
       "lines": [],
       "tameable": true
     },
+    "2274": {
+      "family": "Wolf",
+      "lines": [],
+      "tameable": true
+    },
     "2348": {
       "family": "Spider",
       "lines": [],
@@ -47,7 +60,11 @@
     },
     "2349": {
       "family": "Spider",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "name": "Giant Moss Creeper",
       "tameable": true
     },
     "2350": {
@@ -336,6 +353,14 @@
       "name": "Elder Ashenvale Bear",
       "tameable": true
     },
+    "3812": {
+      "family": "Crab",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Bread, Fungus, Fruit"
+      ],
+      "tameable": true
+    },
     "3818": {
       "lines": [],
       "name": "Elder Shadowhorn Stag",
@@ -351,6 +376,14 @@
       "lines": [],
       "tameable": true
     },
+    "3823": {
+      "family": "Wolf",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
     "3825": {
       "family": "Wolf",
       "lines": [
@@ -358,6 +391,32 @@
         "Diet: Meat"
       ],
       "name": "Ghostpaw Alpha",
+      "tameable": true
+    },
+    "4117": {
+      "family": "Wind Serpent",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Cheese, Bread"
+      ],
+      "tameable": true
+    },
+    "4119": {
+      "family": "Wind Serpent",
+      "lines": [],
+      "tameable": true
+    },
+    "4124": {
+      "family": "Cat",
+      "lines": [],
+      "tameable": true
+    },
+    "4126": {
+      "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
       "tameable": true
     },
     "4128": {
@@ -370,9 +429,78 @@
       "lines": [],
       "tameable": true
     },
+    "4158": {
+      "family": "Carrion Bird",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
     "417": {
       "family": "Felhunter",
       "lines": [],
+      "tameable": true
+    },
+    "4248": {
+      "family": "Hyena",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fruit"
+      ],
+      "tameable": true
+    },
+    "4249": {
+      "family": "Hyena",
+      "lines": [],
+      "tameable": true
+    },
+    "5272": {
+      "family": "Bear",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
+      "tameable": true
+    },
+    "5286": {
+      "family": "Wolf",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "683": {
+      "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "684": {
+      "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "731": {
+      "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "772": {
+      "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
       "tameable": true
     }
   },
@@ -392,6 +520,14 @@
     "Cat": [
       "Specialization: Default",
       "Diet: Meat, Fish"
+    ],
+    "Crab": [
+      "Specialization: Default",
+      "Diet: Fish, Bread, Fungus, Fruit"
+    ],
+    "Hyena": [
+      "Specialization: Default",
+      "Diet: Meat, Fruit"
     ],
     "Raptor": [
       "Specialization: Default",

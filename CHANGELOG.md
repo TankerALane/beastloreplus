@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.5 (2026-11-30)
+
+- Data from other players running Beast Lore Plus (tames and Beast Lore lines they shared over the
+  addon channel) is now bundled:
+  - Confirmed in game: Sparkleshell Snapper (Bite 5), Pesterhide Snarler (Tendon Rip 2) and
+    Prideclaw (Cower 1).
+  - New: Ironfur Bear also teaches Swipe 3, and Grizzled Ironfur Bear teaches Swipe 3.
+  - Sparkleshell Tortoise and Salt Flats Scavenger teach nothing.
+  - Seven more tames match the data.
+  - Beast Lore lines now cover 80 beasts in 11 families (adds Crab and Hyena).
+- `tools/import_lore.py` now also adds tames from the saved file (your own and those shared by others)
+  to `tools/data/ingame_tames.json`.
+
 ## 1.0.4 (2026-11-29)
 
 - Where the game hides units from addons (secret values, e.g. inside some instances), Beast Lore Plus

@@ -1,5 +1,5 @@
 {
-  "_doc": "Tames verified in game (from /blp export). Each one counts as an independent source ('in-game') for every ability the pet arrived with, and is the complete list for that beast: abilities it did not show are removed, and an empty list means the beast teaches nothing. Leave out manual /blp capture rows. Add rows from GitHub issues here, then run python tools/build_data.py.",
+  "_doc": "Tames verified in game (from /blp export). Each one counts as an independent source ('in-game') for every ability the pet arrived with, and is the complete list for that beast: abilities it did not show are removed, and an empty list means the beast teaches nothing. Leave out manual /blp capture rows. tools/import_lore.py adds your own tames and tames other players shared over the addon channel (by = 'shared by another addon user'). Add rows from GitHub issues here, then run python tools/build_data.py.",
   "tames": [
     {"npcId": 3255, "name": "Sunscale Screecher", "level": 15, "zone": "The Barrens", "teaches": [{"ability": "savage_rend", "rank": 1}], "date": "2026-11-21", "by": "Austin (Tarahawk), addon dev build, client 71037"},
     {"npcId": 4127, "name": "Hecklefang Hyena", "level": 15, "zone": "The Barrens", "teaches": [{"ability": "tendon_rip", "rank": 1}], "date": "2026-11-21", "by": "Austin (Tarahawk), addon dev build, client 71037"},
@@ -20,6 +20,20 @@
     {"npcId": 2351, "name": "Gray Bear", "level": 22, "zone": "Hillsbrad Foothills", "teaches": [{"ability": "claw", "rank": 3}], "date": "2026-11-29", "by": "Austin (Tarahawk), addon dev build, client 71139"},
     {"npcId": 2350, "name": "Forest Moss Creeper", "level": 20, "zone": "Hillsbrad Foothills", "teaches": [{"ability": "bite", "rank": 3}], "date": "2026-11-29", "by": "Austin (Tarahawk), addon dev build, client 71139"},
     {"npcId": 3820, "name": "Wildthorn Venomspitter", "level": 25, "zone": "Ashenvale", "teaches": [{"ability": "web", "rank": 2}], "date": "2026-11-29", "by": "Austin (Tarahawk), addon dev build, client 71139"},
-    {"npcId": 3810, "name": "Elder Ashenvale Bear", "level": 26, "zone": "Ashenvale", "teaches": [{"ability": "claw", "rank": 4}], "date": "2026-11-29", "by": "Austin (Tarahawk), addon dev build, client 71139"}
+    {"npcId": 3810, "name": "Elder Ashenvale Bear", "level": 26, "zone": "Ashenvale", "teaches": [{"ability": "claw", "rank": 4}], "date": "2026-11-29", "by": "Austin (Tarahawk), addon dev build, client 71139"},
+    {"npcId": 1765, "name": "Worg", "zone": "Silverpine Forest", "teaches": [{"ability": "bite", "rank": 2}, {"ability": "furious_howl", "rank": 1}], "date": "2026-11-23", "by": "shared by another addon user"},
+    {"npcId": 2728, "name": "Feral Crag Coyote", "zone": "Badlands", "teaches": [{"ability": "dash", "rank": 1}], "date": "2026-11-25", "by": "shared by another addon user"},
+    {"npcId": 2731, "name": "Ridge Stalker", "zone": "Badlands", "teaches": [{"ability": "cower", "rank": 4}, {"ability": "prowl", "rank": 1}], "date": "2026-11-25", "by": "shared by another addon user"},
+    {"npcId": 3812, "name": "Clattering Crawler", "zone": "Ashenvale", "teaches": [{"ability": "claw", "rank": 3}], "date": "2026-11-23", "by": "shared by another addon user"},
+    {"npcId": 4117, "name": "Cloud Serpent", "zone": "Thousand Needles", "teaches": [{"ability": "lightning_breath", "rank": 3}], "date": "2026-11-30", "by": "shared by another addon user"},
+    {"npcId": 4126, "name": "Crag Stalker", "zone": "Thousand Needles", "teaches": [{"ability": "cower", "rank": 3}], "date": "2026-11-30", "by": "shared by another addon user"},
+    {"npcId": 4142, "name": "Sparkleshell Tortoise", "zone": "Thousand Needles", "teaches": [], "date": "2026-11-25", "by": "shared by another addon user"},
+    {"npcId": 4143, "name": "Sparkleshell Snapper", "zone": "Thousand Needles", "teaches": [{"ability": "bite", "rank": 5}], "date": "2026-11-25", "by": "shared by another addon user"},
+    {"npcId": 4154, "name": "Salt Flats Scavenger", "zone": "Thousand Needles", "teaches": [], "date": "2026-11-25", "by": "shared by another addon user"},
+    {"npcId": 4158, "name": "Salt Flats Vulture", "zone": "Thousand Needles", "teaches": [{"ability": "screech", "rank": 2}], "date": "2026-11-25", "by": "shared by another addon user"},
+    {"npcId": 4249, "name": "Pesterhide Snarler", "zone": "Thousand Needles", "teaches": [{"ability": "tendon_rip", "rank": 2}], "date": "2026-11-25", "by": "shared by another addon user"},
+    {"npcId": 5268, "name": "Ironfur Bear", "zone": "Feralas", "teaches": [{"ability": "claw", "rank": 6}, {"ability": "swipe", "rank": 3}], "date": "2026-11-25", "by": "shared by another addon user"},
+    {"npcId": 5272, "name": "Grizzled Ironfur Bear", "zone": "Feralas", "teaches": [{"ability": "swipe", "rank": 3}], "date": "2026-11-25", "by": "shared by another addon user"},
+    {"npcId": 251245, "name": "Prideclaw", "zone": "Zephras Isle", "teaches": [{"ability": "cower", "rank": 1}], "date": "2026-11-29", "by": "shared by another addon user"}
   ]
 }

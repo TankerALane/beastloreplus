@@ -189,7 +189,128 @@ def merge(data, db):
         elif key not in beasts:
             beasts[key] = {"tameable": True, "lines": [], "family": family}
             changed += 1
+    return changed + merge_shared(data, db)
+
+
+def best_sig(entry):
+    """The value most players agreed on in a shared report ({sigs = {value = {senders}}})."""
+    sigs = (entry or {}).get("sigs") or {}
+    ranked = sorted(sigs.items(), key=lambda kv: -len((kv[1] or {}).get("senders") or {}))
+    if not ranked or (len(ranked) > 1 and len(ranked[0][1].get("senders") or {}) == len(ranked[1][1].get("senders") or {})):
+        return None  # nothing, or a tie between different values
+    return ranked[0][0]
+
+
+def merge_shared(data, db):
+    """Fill gaps with Beast Lore lines other players shared over the addon channel.
+    Only tameable beasts are shared, and the player's own lines always win."""
+    families, beasts = data["families"], data["beasts"]
+    com = db.get("community") or {}
+    changed = 0
+    for key, entry in (com.get("npcFamily") or {}).items():
+        family = best_sig(entry)
+        rec = beasts.setdefault(str(int(key)), {"tameable": True, "lines": []})
+        if isinstance(family, str) and not rec.get("family"):
+            rec["family"] = family
+            changed += 1
+    for key, entry in (com.get("lore") or {}).items():
+        sig = best_sig(entry)
+        if not isinstance(key, str) or not isinstance(sig, str):
+            continue
+        lines = [t.strip() for t in sig.split("\n") if FAMILY_LINE.match(t.strip())]
+        if not lines:
+            continue
+        if key.startswith("#"):
+            rec = beasts.setdefault(str(int(key[1:])), {"tameable": True, "lines": []})
+            if rec.get("tameable") and not rec.get("lines"):
+                rec["lines"] = lines
+                changed += 1
+        elif key not in families:
+            families[key] = lines
+            changed += 1
     return changed
+
+
+# --- Tames (tools/data/ingame_tames.json) -----------------------------------------------------
+TAMES_PATH = os.path.join(ROOT, "tools", "data", "ingame_tames.json")
+BEASTS_LUA = os.path.join(ROOT, "Data", "Beasts.lua")
+
+
+def shipped_beasts():
+    """npcId -> (English name, first zone) from the generated Data/Beasts.lua."""
+    out = {}
+    if os.path.exists(BEASTS_LUA):
+        for m in re.finditer(r'\[(\d+)\] = \{ name = "([^"]*)"[^\n]*?zones = \{ "([^"]*)"', open(BEASTS_LUA, encoding="utf-8").read()):
+            out[int(m.group(1))] = (m.group(2), m.group(3))
+    return out
+
+
+def sig_teaches(sig):
+    if sig == "-":
+        return []
+    out = []
+    for part in sig.split(","):
+        ability, _, rank = part.partition(":")
+        if not re.match(r"^[a-z_]+$", ability) or not rank.isdigit():
+            return None
+        out.append({"ability": ability, "rank": int(rank)})
+    return out
+
+
+def import_tames(dbs):
+    """Add tames from the saved files to ingame_tames.json: the player's own tames (not manual
+    captures) and tames other players shared over the addon channel. Beasts already listed are
+    left alone; a disagreement with them is printed for review."""
+    import datetime
+    doc = json.load(open(TAMES_PATH, encoding="utf-8"))
+    have = {}
+    for t in doc["tames"]:
+        have.setdefault(t["npcId"], set()).add(",".join("%s:%d" % (x["ability"], x["rank"]) for x in sorted(t["teaches"], key=lambda x: x["ability"])) or "-")
+    names = shipped_beasts()
+    found = {}  # npcId -> {sig, name, level, zone, time, by}
+    for db in dbs:
+        com = db.get("community") or {}
+        for t in as_list(com.get("tames")):
+            if isinstance(t, dict) and t.get("npcId") and not t.get("manual") and isinstance(t.get("sig"), str):
+                found.setdefault(int(t["npcId"]), {"sig": t["sig"], "name": t.get("name"), "level": t.get("level"),
+                                                  "zone": t.get("zone"), "time": t.get("time"),
+                                                  "by": "addon user (own tame), client %s" % t.get("build", "?")})
+        for npc, entry in (com.get("reports") or {}).items():
+            sig = best_sig(entry)
+            if isinstance(sig, str) and int(npc) not in found:
+                found[int(npc)] = {"sig": sig, "name": entry.get("name"), "time": entry.get("last"),
+                                   "by": "shared by another addon user"}
+    added = 0
+    for npc, f in sorted(found.items()):
+        teaches = sig_teaches(f["sig"])
+        if teaches is None:
+            continue
+        norm = ",".join("%s:%d" % (x["ability"], x["rank"]) for x in sorted(teaches, key=lambda x: x["ability"])) or "-"
+        if npc in have:
+            if norm not in have[npc]:
+                print("review: NPC %d %s tamed with %s, ingame_tames.json has %s" % (npc, f["name"], norm, sorted(have[npc])))
+            continue
+        name, zone = names.get(npc, (f["name"], None))
+        row = {"npcId": npc, "name": name}
+        if f.get("level"):
+            row["level"] = f["level"]
+        if f.get("zone") or zone:
+            row["zone"] = f.get("zone") or zone
+        row["teaches"] = teaches
+        if f.get("time"):
+            row["date"] = datetime.datetime.fromtimestamp(f["time"], datetime.timezone.utc).strftime("%Y-%m-%d")
+        row["by"] = f["by"]
+        doc["tames"].append(row)
+        have[npc] = {norm}
+        added += 1
+        print("tame added: NPC %d %s: %s" % (npc, name, norm))
+    if added:
+        text = json.dumps(doc, indent=2, ensure_ascii=False)
+        # keep one tame per line, like the hand-written file
+        text = re.sub(r"\{\n\s+\"npcId\"[\s\S]*?\n    \}", lambda m: json.dumps(json.loads(m.group(0)), ensure_ascii=False), text)
+        with open(TAMES_PATH, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text + "\n")
+    return added
 
 
 # --- Lua output ---------------------------------------------------------------------------------
@@ -234,8 +355,12 @@ def main(argv):
     data = load_json()
     if paths and not check:
         total = 0
-        for p in paths:
-            total += merge(data, read_saved(p))
+        dbs = [read_saved(p) for p in paths]
+        for db in dbs:
+            total += merge(data, db)
+        tames = import_tames(dbs)
+        if tames:
+            print("added %d tame(s) to tools/data/ingame_tames.json: run python tools/build_data.py" % tames)
         os.makedirs(os.path.dirname(JSON_PATH), exist_ok=True)
         with open(JSON_PATH, "w", encoding="utf-8", newline="\n") as f:
             json.dump(data, f, indent=2, sort_keys=True)
