@@ -265,11 +265,42 @@ function Lore.FamilyLines(npcId, family)
     return plainList(beast and beast.lines) or (shared and shared("#" .. npcId)) or nil
 end
 
+-- Where the game hides unit details from addons (secret values, e.g. in instances), say so in
+-- the diagnostic log, at most once a minute.
+local lastHiddenLog = 0
+local function logHidden(tooltip, data)
+    local now = time()
+    if now - lastHiddenLog < 60 then return end
+    local raw = data and data.guid
+    if raw == nil and tooltip.GetUnit then
+        local ok, _, unit = pcall(tooltip.GetUnit, tooltip)
+        if ok and unit ~= nil and not BLP.IsSecret(unit) then
+            local ok2, g = pcall(UnitGUID, unit)
+            raw = ok2 and g or nil
+        end
+    end
+    if raw == nil or not BLP.IsSecret(raw) then return end
+    lastHiddenLog = now
+    local inInstance, instanceType = false, nil
+    if IsInInstance then
+        local ok, a, b = pcall(IsInInstance)
+        if ok then inInstance, instanceType = BLP.Plain(a), BLP.Plain(b) end
+    end
+    local fs = _G[(tooltip:GetName() or "") .. "TextLeft1"]
+    local text = fs and fs:GetText()
+    local combat = InCombatLockdown and InCombatLockdown()
+    BLP.Log("tooltip: unit GUID hidden by the game (secret); instance=%s/%s combat=%s line1 secret=%s",
+        tostring(inInstance), tostring(instanceType), tostring(combat), tostring(BLP.IsSecret(text)))
+end
+
 local function process(tooltip, data, knownGUID, isRecheck)
     if not BLP.isHunter or not BLP.db then return end
     local guid = knownGUID or tooltipGUID(tooltip, data)
     local npcId = BLP.NpcIdFromGUID(guid)
-    if not npcId then return end
+    if not npcId then
+        if not guid then logHidden(tooltip, data) end
+        return
+    end
 
     local lines, colors = readLines(tooltip)
     local tameable, notTameable, lore, ours = classify(lines)

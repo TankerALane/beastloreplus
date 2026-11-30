@@ -102,6 +102,15 @@ function Debug.Text()
 
     add("== Target")
     local guid = BLP.SafeUnitGUID("target")
+    do
+        local okG, rawGuid = pcall(UnitGUID, "target")
+        local okN, rawName = pcall(UnitName, "target")
+        local inst = IsInInstance and { pcall(IsInInstance) } or {}
+        add(("hidden by the game: guid=%s name=%s; in instance=%s (%s); in combat=%s"):format(
+            tostring(okG and rawGuid ~= nil and BLP.IsSecret(rawGuid)), tostring(okN and rawName ~= nil and BLP.IsSecret(rawName)),
+            tostring(BLP.Plain(inst[2])), tostring(BLP.Plain(inst[3])),
+            tostring(InCombatLockdown and InCombatLockdown() or false)))
+    end
     add(("guid=%s npcId=%s name=%s type=%s"):format(q(guid), q(BLP.NpcIdFromGUID(guid)),
         q(BLP.Plain(UnitName("target"))), q(BLP.Plain(UnitCreatureType("target")))))
     local lore = BLP.Lore
