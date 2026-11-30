@@ -30,6 +30,7 @@ BLP.L = {
     TEACHES_NOTHING = "Teaches no pet abilities",
     NO_DATA = "No known abilities",
     NO_DATA_HINT = "Tame it to help confirm!",
+    HIDDEN_HERE = "the game hides beasts from addons here (for example inside instances), so Beast Lore Plus cannot add its details. It works again outside.",
     OPEN_TRAINING = "Open Beast Training to see which of these you know.",
     UNVERIFIED = "unverified",
     CONFLICT = "unverified",

@@ -47,6 +47,12 @@ can check them in game.
 Beast Training only lists the abilities your current pet's family can use, so a skipped lower rank
 turns yellow only after Beast Training has shown that ability once; until then it stays green.
 
+## Known limits
+
+- Where the game hides units from addons (its "secret values", for example inside some instances),
+  the tooltip text and the beast's ID cannot be read, so nothing can be added there. Casting Beast
+  Lore in such a place prints a one-time note. Everything works again outside.
+
 ## Commands
 
 | Command | What it does |

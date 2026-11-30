@@ -394,6 +394,12 @@ BLP.OnInit(function()
         spellId = BLP.Plain(spellId)
         if spellId == BEAST_LORE_SPELL then
             Lore.lastCast = { time = time(), npcId = BLP.NpcIdFromGUID(BLP.SafeUnitGUID("target")) }
+            -- The game hides the beast from addons here (secret values): say so once per session.
+            local ok, raw = pcall(UnitGUID, "target")
+            if not Lore.lastCast.npcId and ok and raw ~= nil and BLP.IsSecret(raw) and not Lore.hiddenNotice then
+                Lore.hiddenNotice = true
+                BLP.Print(L.HIDDEN_HERE)
+            end
         end
     end)
 end)

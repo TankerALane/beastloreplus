@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Where the game hides units from addons (secret values, e.g. inside some instances), Beast Lore Plus
+  cannot read the beast at all. Casting Beast Lore there now prints a one-time note saying so, the
+  diagnostic log records it, and `/blp debug` shows what is hidden.
+
 ## 1.0.3 (2026-11-21)
 
 - Fix: with "Show Beast Lore details without casting Beast Lore" on, the tooltip no longer flickers or
