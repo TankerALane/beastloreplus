@@ -25,9 +25,22 @@
       "lines": [],
       "tameable": true
     },
+    "14222": {
+      "family": "Cat",
+      "lines": [],
+      "tameable": true
+    },
     "1554": {
       "family": "Bat",
       "lines": [],
+      "tameable": true
+    },
+    "1557": {
+      "family": "Gorilla",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fungus, Fruit"
+      ],
       "tameable": true
     },
     "1765": {
@@ -113,9 +126,22 @@
       "name": "Feral Mountain Lion",
       "tameable": true
     },
+    "2406": {
+      "family": "Cat",
+      "lines": [],
+      "tameable": true
+    },
     "2408": {
       "family": "Turtle",
       "lines": [],
+      "tameable": true
+    },
+    "2544": {
+      "family": "Crab",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Bread, Fungus, Fruit"
+      ],
       "tameable": true
     },
     "2559": {
@@ -132,6 +158,14 @@
       "lines": [],
       "tameable": true
     },
+    "256092": {
+      "family": "Bird of Prey",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
     "2561": {
       "family": "Raptor",
       "lines": [],
@@ -144,7 +178,10 @@
     },
     "2565": {
       "family": "Spider",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
       "tameable": true
     },
     "2578": {
@@ -155,6 +192,22 @@
     "2579": {
       "family": "Carrion Bird",
       "lines": [],
+      "tameable": true
+    },
+    "258331": {
+      "family": "Boar",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
+      "tameable": true
+    },
+    "259054": {
+      "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
       "tameable": true
     },
     "260803": {
@@ -170,6 +223,22 @@
     "260809": {
       "family": "Turtle",
       "lines": [],
+      "tameable": true
+    },
+    "263343": {
+      "family": "Carrion Bird",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "263348": {
+      "family": "Tallstrider",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Cheese, Fungus, Fruit"
+      ],
       "tameable": true
     },
     "264079": {
@@ -190,6 +259,15 @@
     "264083": {
       "family": "Spider",
       "lines": [],
+      "tameable": true
+    },
+    "272389": {
+      "family": "Bird of Prey",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "name": "Marsh Owl",
       "tameable": true
     },
     "277881": {
@@ -270,12 +348,23 @@
     },
     "3245": {
       "family": "Tallstrider",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Cheese, Fungus, Fruit"
+      ],
       "tameable": true
     },
     "3246": {
       "family": "Tallstrider",
       "lines": [],
+      "tameable": true
+    },
+    "3247": {
+      "family": "Wind Serpent",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Cheese, Bread"
+      ],
       "tameable": true
     },
     "3249": {
@@ -300,7 +389,10 @@
     },
     "3256": {
       "family": "Raptor",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
       "tameable": true
     },
     "3424": {
@@ -308,6 +400,14 @@
       "lines": [
         "Specialization: Default",
         "Diet: Fish, Cheese, Bread"
+      ],
+      "tameable": true
+    },
+    "3425": {
+      "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
       ],
       "tameable": true
     },
@@ -419,6 +519,14 @@
       ],
       "tameable": true
     },
+    "4127": {
+      "family": "Hyena",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fruit"
+      ],
+      "tameable": true
+    },
     "4128": {
       "family": "Hyena",
       "lines": [],
@@ -452,7 +560,42 @@
     },
     "4249": {
       "family": "Hyena",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fruit"
+      ],
+      "tameable": true
+    },
+    "4343": {
+      "family": "Crocolisk",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "4357": {
+      "family": "Raptor",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "4397": {
+      "family": "Turtle",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Fungus, Fruit, Raw Fish"
+      ],
+      "tameable": true
+    },
+    "4692": {
+      "family": "Carrion Bird",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
       "tameable": true
     },
     "5272": {
@@ -513,6 +656,14 @@
       "Specialization: Default",
       "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
     ],
+    "Bird of Prey": [
+      "Specialization: Default",
+      "Diet: Meat"
+    ],
+    "Boar": [
+      "Specialization: Default",
+      "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+    ],
     "Carrion Bird": [
       "Specialization: Default",
       "Diet: Meat, Fish"
@@ -524,6 +675,14 @@
     "Crab": [
       "Specialization: Default",
       "Diet: Fish, Bread, Fungus, Fruit"
+    ],
+    "Crocolisk": [
+      "Specialization: Default",
+      "Diet: Meat, Fish"
+    ],
+    "Gorilla": [
+      "Specialization: Default",
+      "Diet: Fungus, Fruit"
     ],
     "Hyena": [
       "Specialization: Default",
@@ -540,6 +699,10 @@
     "Tallstrider": [
       "Specialization: Default",
       "Diet: Cheese, Fungus, Fruit"
+    ],
+    "Turtle": [
+      "Specialization: Default",
+      "Diet: Fish, Fungus, Fruit, Raw Fish"
     ],
     "Wind Serpent": [
       "Specialization: Default",

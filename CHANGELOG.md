@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.6 (2026-12-02)
 
 - Beast Lore Plus now works on every class. Non-hunters can't cast Beast Lore, so hovering a beast
   shows what it teaches right away, with the dots of one of your hunters ("Pet Abilities — for
@@ -15,6 +15,12 @@
   the pins inside the map you're looking at: a pin in The Barrens shows on Kalimdor and The Barrens,
   not on Ashenvale or Eastern Kingdoms. Click a pin (or its legend row) to set the game's map pin and a
   TomTom arrow; right-click to rename or delete. `/blp pins` lists them, and an option hides them.
+- More data shared by other Beast Lore Plus users is bundled:
+  - Confirmed in game: Drywallow Snapper (Bite 5 only, not Claw 5), Bloodfen Screecher (Savage Rend 3),
+    Scorpashi Lasher (Scorpid Poison 2), Shadowgale Ursera (Claw 2) and Low Plains Buzzard (Claw 5).
+  - New: Savannah Prowler (The Barrens) teaches nothing.
+  - Beast Lore lines now cover 97 beasts in 16 families (adds Bird of Prey, Boar, Crocolisk, Gorilla
+    and Turtle).
 
 ## 1.0.5 (2026-11-30)
 

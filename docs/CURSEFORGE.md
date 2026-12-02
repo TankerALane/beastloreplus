@@ -71,7 +71,7 @@ Found a rare spawn or a good spot? Type **/blp pin Rare wolf** to save a pin whe
 
 Forever redesigned hunter pets, and the database covers the new family abilities: Savage Rend, Tendon Rip, Pinch, Web, Swipe, Sonic Blast, Dismember, Dust Cloud, Mine! and Trickster's Dance. It also covers the Classic abilities (Bite, Claw, Dash, Dive, Cower and more).
 
-It has **438 beasts across 32 abilities**. Each entry is tagged **confirmed** (two independent sources agree, or a hunter confirmed it in game) or **unverified**.
+It has **439 beasts across 32 abilities**. Each entry is tagged **confirmed** (two independent sources agree, or a hunter confirmed it in game) or **unverified**.
 
 ## Your training, tracked per character
 

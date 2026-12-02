@@ -34,6 +34,17 @@
     {"npcId": 4249, "name": "Pesterhide Snarler", "zone": "Thousand Needles", "teaches": [{"ability": "tendon_rip", "rank": 2}], "date": "2026-11-25", "by": "shared by another addon user"},
     {"npcId": 5268, "name": "Ironfur Bear", "zone": "Feralas", "teaches": [{"ability": "claw", "rank": 6}, {"ability": "swipe", "rank": 3}], "date": "2026-11-25", "by": "shared by another addon user"},
     {"npcId": 5272, "name": "Grizzled Ironfur Bear", "zone": "Feralas", "teaches": [{"ability": "swipe", "rank": 3}], "date": "2026-11-25", "by": "shared by another addon user"},
-    {"npcId": 251245, "name": "Prideclaw", "zone": "Zephras Isle", "teaches": [{"ability": "cower", "rank": 1}], "date": "2026-11-29", "by": "shared by another addon user"}
+    {"npcId": 251245, "name": "Prideclaw", "zone": "Zephras Isle", "teaches": [{"ability": "cower", "rank": 1}], "date": "2026-11-29", "by": "shared by another addon user"},
+    {"npcId": 2563, "name": "Plains Creeper", "level": 32, "zone": "Arathi Highlands", "teaches": [{"ability": "bite", "rank": 5}], "date": "2026-12-02", "by": "addon user (own tame), client 71139"},
+    {"npcId": 2578, "name": "Young Mesa Buzzard", "level": 32, "zone": "Arathi Highlands", "teaches": [{"ability": "dive", "rank": 1}], "date": "2026-12-02", "by": "addon user (own tame), client 71139"},
+    {"npcId": 3247, "name": "Thunderhawk Hatchling", "zone": "The Barrens", "teaches": [{"ability": "lightning_breath", "rank": 2}], "date": "2026-11-30", "by": "shared by another addon user"},
+    {"npcId": 3425, "name": "Savannah Prowler", "zone": "The Barrens", "teaches": [], "date": "2026-11-30", "by": "shared by another addon user"},
+    {"npcId": 4005, "name": "Deepmoss Creeper", "zone": "Stonetalon Mountains", "teaches": [{"ability": "bite", "rank": 3}], "date": "2026-12-02", "by": "shared by another addon user"},
+    {"npcId": 4140, "name": "Scorpid Reaver", "zone": "Thousand Needles", "teaches": [{"ability": "claw", "rank": 4}, {"ability": "scorpid_poison", "rank": 2}], "date": "2026-12-01", "by": "shared by another addon user"},
+    {"npcId": 4343, "name": "Drywallow Snapper", "zone": "Dustwallow Marsh", "teaches": [{"ability": "bite", "rank": 5}], "date": "2026-11-30", "by": "shared by another addon user"},
+    {"npcId": 4352, "name": "Bloodfen Screecher", "zone": "Dustwallow Marsh", "teaches": [{"ability": "savage_rend", "rank": 3}], "date": "2026-11-30", "by": "shared by another addon user"},
+    {"npcId": 4697, "name": "Scorpashi Lasher", "zone": "Desolace", "teaches": [{"ability": "claw", "rank": 5}, {"ability": "scorpid_poison", "rank": 2}], "date": "2026-11-30", "by": "shared by another addon user"},
+    {"npcId": 250927, "name": "Shadowgale Ursera", "zone": "Zephras Isle", "teaches": [{"ability": "claw", "rank": 2}], "date": "2026-11-30", "by": "shared by another addon user"},
+    {"npcId": 263343, "name": "Low Plains Buzzard", "zone": "Riverglades", "teaches": [{"ability": "claw", "rank": 5}], "date": "2026-11-30", "by": "shared by another addon user"}
   ]
 }
