@@ -29,6 +29,7 @@ BeastLore.lua
 Community.lua
 Debug.lua
 Waypoint.lua
+Pins.lua
 Finder.lua
 Minimap.lua
 Options.lua

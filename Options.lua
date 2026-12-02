@@ -27,6 +27,10 @@ local SETTINGS = {
       tip = "Hides the tooltip lines and the minimap button on this character only. /blp still opens the Ability Finder, and /blp options brings you back here.",
       get = function() return BeastLorePlusCharDB and BeastLorePlusCharDB.off end,
       set = function(v) BeastLorePlusCharDB.off = v or nil Options.Changed() end },
+    { key = "showPins", label = "Show your pins on the world map",
+      tip = "Your pins are saved for every character on this account. Add one with /blp pin <label> where you stand, or Alt+click the world map. The map shows them with their label, and a legend lists the pins inside the map you are looking at. Click a pin to set the game's map pin there; right-click to rename or delete it.",
+      get = function() return BLP.db.showPins ~= false end,
+      set = function(v) BLP.db.showPins = v if BLP.Pins then BLP.Pins.Refresh() end end },
     { key = "showUnknown", label = "Show grey \"?\" rows (status unknown until you open Beast Training)",
       get = function() return BLP.db.showUnknown end,
       set = function(v) BLP.db.showUnknown = v end },
@@ -68,6 +72,7 @@ end
 function Options.Changed()
     if BLP.Minimap and BLP.Minimap.Apply then BLP.Minimap.Apply() end
     if BLP.Finder and BLP.Finder.Refresh then BLP.Finder.Refresh() end
+    if BLP.Pins then BLP.Pins.Refresh() end
     Options.Sync()
 end
 

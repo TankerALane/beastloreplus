@@ -90,7 +90,7 @@ Use a hunter that has **never opened Beast Training** since installing (or a fre
 
 - [ ] Minimap button shows the logo; drag it around the minimap; right-click opens options.
 - [ ] Options › untick "Show the minimap button" → it hides; `/blp minimap` shows it again.
-- [ ] Esc › Options › AddOns › Beast Lore Plus shows the panel with logo, 5 checkboxes and legend.
+- [ ] Esc › Options › AddOns › Beast Lore Plus shows the panel with logo, 8 checkboxes and legend (plus the **Dots for** button on non-hunters).
 
 ## 6. Capture a fresh tame, then export
 
@@ -119,8 +119,35 @@ Two hunters with the addon, sharing on, either in the same guild or both online 
 
 ## 8. Non-hunter character
 
-- [ ] Log in on a non-hunter: no errors, no channel joined, nothing added to tooltips.
-- [ ] `/blp` still opens the Finder, without the status column; "Already learned" is disabled.
+- [ ] Log in on a hunter once (registers it), then on a non-hunter: no errors, no channel joined.
+- [ ] Hover a tameable beast in the database → "Tameable", Specialization / Diet and **Pet Abilities —
+      for <hunter>** with that hunter's dots, without casting anything.
+- [ ] Options shows **Dots for: <hunter> (level)**; with two hunters, clicking it switches between them
+      and the tooltip and Finder follow.
+- [ ] `/blp` opens the Finder with that hunter's dots; the legend says "for <hunter>"; the Level box
+      shows the hunter's level.
+- [ ] Options › tick **Turn off Beast Lore Plus on this character** → tooltips unchanged, minimap button
+      gone; `/blp` still opens the Finder. Untick → both back.
+- [ ] Options › untick **Show Beast Lore Plus on non-hunter characters** → same as above on every
+      non-hunter; a hunter is unaffected.
+- [ ] On an account with no hunter logged in yet: abilities listed without dots, with "Log in on a
+      hunter once…".
+
+## 9. Map pins
+
+- [ ] `/blp pin Rare wolf` in The Barrens → chat "pin saved: Rare wolf — The Barrens x, y".
+- [ ] Open the map on The Barrens → a gold marker labelled "Rare wolf" where you stood, and a legend
+      "Your pins on this map" in the bottom-left listing it with zone and coordinates.
+- [ ] Zoom out to Kalimdor → the marker and legend are still there. Ashenvale or Eastern Kingdoms →
+      no marker, no legend.
+- [ ] Zoom the map in and out → markers stay the same size and on the same spot.
+- [ ] Alt+click a spot on the Kalimdor map → a label box; Accept → the pin is saved on the zone you
+      clicked (the legend names that zone, not Kalimdor).
+- [ ] Click a marker or legend row → the game's map pin (and TomTom arrow) is set there.
+- [ ] Right-click a marker → Rename / Delete work; the legend updates.
+- [ ] Log in on another character (any class) → the same pins show. `/blp pins` lists them.
+- [ ] Options › untick **Show your pins on the world map** → markers and legend gone.
+- [ ] `/blp pin` inside an instance → "pin not saved: no map position here…" (no error).
 
 ## Data review
 

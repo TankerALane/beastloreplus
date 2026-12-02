@@ -59,6 +59,14 @@ Type **/blp** or click the minimap button to search every pet ability and the be
 - **Pet family:** show only the abilities your current pet, or any other family, can learn.
 - **Click a beast** to drop a **map pin** where it spawns, plus a **TomTom** arrow if you use TomTom. Exact spawn points need **Questie** installed; without it, the pin uses where you last targeted that beast.
 
+## Map pins for all your characters
+
+Found a rare spawn or a good spot? Type **/blp pin Rare wolf** to save a pin where you stand, or **Alt+click** the world map to drop one there. Every character on your account sees them.
+
+- Pins show on the world map with their label.
+- A legend lists the pins inside the map you're looking at: a pin in The Barrens shows on Kalimdor and The Barrens, but not on Ashenvale or Eastern Kingdoms.
+- Click a pin to set the game's map pin (and a **TomTom** arrow). Right-click to rename or delete it.
+
 ## Includes Forever's new pet abilities
 
 Forever redesigned hunter pets, and the database covers the new family abilities: Savage Rend, Tendon Rip, Pinch, Web, Swipe, Sonic Blast, Dismember, Dust Cloud, Mine! and Trickster's Dance. It also covers the Classic abilities (Bite, Claw, Dash, Dive, Cower and more).
@@ -83,6 +91,8 @@ Shared messages contain only the beast's ID, name and family, its abilities and 
 ## Commands
 
 - **/blp**: open the Ability Finder
+- **/blp pin <label>**: save a map pin where you stand
+- **/blp pins**: list your map pins
 - **/blp options**: settings (minimap button, sharing, details without casting, non-hunter characters, grey rows, NPC IDs)
 - **/blp export**: copy your tames and data reports for a GitHub issue
 - **/blp capture**: record the pet you have out (target a wild beast of the same kind first)

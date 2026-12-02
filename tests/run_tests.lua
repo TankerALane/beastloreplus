@@ -521,6 +521,71 @@ do
     BLP.db.hunters = nil
     UnitName, GetRealmName, UnitLevel = nil, nil, realLevel
 end
+-- Map pins: account-wide, shown only on maps they are inside
+do
+    load("Pins.lua")
+    local P = BLP.Pins
+    -- world rectangles: { continent, x0, y0, width, height, name }
+    local MAPS = {
+        [1414] = { 1, 0, 0, 1000, 1000, "Kalimdor" },
+        [1413] = { 1, 400, 400, 200, 200, "The Barrens" },
+        [1440] = { 1, 300, 100, 200, 200, "Ashenvale" },
+        [1415] = { 0, 0, 0, 1000, 1000, "Eastern Kingdoms" },
+    }
+    CreateVector2D = function(x, y) return { x = x, y = y } end
+    C_Map = {
+        GetMapInfo = function(id) return MAPS[id] and { mapID = id, name = MAPS[id][6] } end,
+        GetWorldPosFromMapPos = function(id, v)
+            local m = MAPS[id]
+            if not m then return nil end
+            return m[1], { x = m[2] + v.x * m[4], y = m[3] + v.y * m[5] }
+        end,
+        GetMapPosFromWorldPos = function(cont, pos, id)
+            local m = MAPS[id]
+            if not m or m[1] ~= cont then return nil end
+            return id, { x = (pos.x - m[2]) / m[4], y = (pos.y - m[3]) / m[5] }
+        end,
+        GetMapInfoAtPosition = function(id, x, y)
+            if id ~= 1414 then return { mapID = id } end
+            local wx, wy = x * 1000, y * 1000
+            for zid, m in pairs(MAPS) do
+                if zid ~= 1414 and m[1] == 1 and wx >= m[2] and wx <= m[2] + m[4] and wy >= m[3] and wy <= m[3] + m[5] then
+                    return { mapID = zid }
+                end
+            end
+            return { mapID = id }
+        end,
+    }
+    BLP.db.pins, BLP.db.nextPinId = {}, nil
+    local wolf = P.Add("Rare wolf", 1413, 0.5, 0.5)
+    check(wolf and wolf.id == 1 and wolf.zone == "The Barrens" and wolf.label == "Rare wolf", "pin added with label and zone")
+    local kx, ky = P.PositionOn(wolf, 1414)
+    check(kx == 0.5 and ky == 0.5, "Barrens pin is on the Kalimdor map at the right spot")
+    check(P.PositionOn(wolf, 1413) == 0.5, "pin on its own map")
+    check(P.PositionOn(wolf, 1440) == nil, "Barrens pin is not on the Ashenvale map")
+    check(P.PositionOn(wolf, 1415) == nil, "Barrens pin is not on Eastern Kingdoms")
+    check(#P.VisibleOn(1414) == 1 and #P.VisibleOn(1413) == 1 and #P.VisibleOn(1440) == 0 and #P.VisibleOn(1415) == 0,
+        "legend lists pins only on maps they are inside")
+    local fromContinent = P.Add("", 1414, 0.35, 0.15) -- clicked on the Kalimdor map, inside Ashenvale
+    check(fromContinent and fromContinent.mapID == 1440 and fromContinent.zone == "Ashenvale"
+        and math.abs(fromContinent.x - 0.25) < 1e-6 and math.abs(fromContinent.y - 0.25) < 1e-6,
+        "a pin put on a continent is stored on the zone it falls in")
+    check(fromContinent.label == "Pin 2", "a pin without a label gets a default one")
+    local listed = P.VisibleOn(1414)
+    check(#listed == 2 and listed[1].pin.label == "Pin 2", "legend sorted by label")
+    local colored = P.Add("|cffff0000Red|r spot", 1413, 0.1, 0.1)
+    check(colored and colored.label == "Red spot", "color codes stripped from labels")
+    check(P.Rename(wolf.id, "Loque'nahak?") and P.Get(wolf.id).label == "Loque'nahak?", "pin renamed")
+    check(not P.Rename(wolf.id, "   "), "empty rename refused")
+    check(P.Remove(colored.id) and P.Get(colored.id) == nil and #P.List() == 2, "pin deleted")
+    local bad, why = P.Add("x", 1413, 1.5, 0.2)
+    check(bad == nil and type(why) == "string", "a position outside the map is refused")
+    check(P.Add("x", nil, nil, nil) == nil, "no position (hidden in instances) is refused")
+    check(P.Describe(wolf):find("The Barrens 50.0, 50.0", 1, true), "pin described with zone and coordinates")
+    BLP.db.pins, BLP.db.nextPinId = nil, nil
+    C_Map, CreateVector2D = nil, nil
+end
+
 -- Learn message without a rank: take the rank the pet knows
 do
     load("Training.lua")

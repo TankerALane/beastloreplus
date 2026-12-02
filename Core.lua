@@ -435,6 +435,8 @@ local DEFAULTS = {
     alwaysShow = false, -- show the details on mouseover without casting Beast Lore
     otherClasses = true, -- show Beast Lore Plus on non-hunter characters (mouseover, for one of your hunters)
     hunters = {},       -- "Name-Realm" -> { name, realm, lastSeen, char } (see BLP.RegisterHunter)
+    pins = {},          -- your map pins, account-wide (Pins.lua)
+    showPins = true,    -- show them on the world map
     lore = {},          -- npcId -> Beast Lore lines seen last time
     loreFamily = {},    -- creature family -> Specialization / Diet lines seen last time
     npcFamily = {},     -- npcId -> creature family (from Beast Lore casts and tames)
@@ -528,12 +530,21 @@ SlashCmdList.BEASTLOREPLUS = function(msg)
         if BLP.Community then BLP.Community.CaptureCurrentPet() end
     elseif msg == "options" or msg == "config" or msg == "settings" then
         if BLP.Options then BLP.Options.Open() end
+    elseif msg == "pin" or msg:find("^pin ") then
+        if BLP.Pins then
+            local pin, why = BLP.Pins.AddHere(msg:match("^pin%s+(.+)$"))
+            if pin then BLP.Print("pin saved: " .. BLP.Pins.Describe(pin)) else BLP.Print("pin not saved: " .. why) end
+        end
+    elseif msg == "pins" then
+        if BLP.Pins then BLP.Pins.PrintList() end
     elseif msg == "minimap" then
         if BLP.Minimap then BLP.Minimap.SetShown(BLP.db.minimap.hide) end
     else
         BLP.Print("commands:")
         BLP.Print("  /blp \226\128\148 open the Ability Finder")
         BLP.Print("  /blp options \226\128\148 settings")
+        BLP.Print("  /blp pin <label> \226\128\148 save a map pin where you stand (all your characters see it)")
+        BLP.Print("  /blp pins \226\128\148 list your map pins (Alt+click the world map to add one there)")
         BLP.Print("  /blp minimap \226\128\148 show/hide the minimap button")
         BLP.Print("  /blp export \226\128\148 copy captured tames and conflicts for a GitHub issue")
         BLP.Print("  /blp capture \226\128\148 record the pet you have out now (for export)")

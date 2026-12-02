@@ -10,6 +10,11 @@
 - New options: **Show Beast Lore Plus on non-hunter characters** (on by default, account-wide) and
   **Turn off Beast Lore Plus on this character** (hides the tooltip lines and the minimap button).
 - `/blp debug` lists your hunters and which one the dots are for.
+- **Map pins, for all your characters.** `/blp pin <label>` saves a pin where you stand, or Alt+click
+  the world map to save one there. Pins show on the world map with their label, and a legend lists
+  the pins inside the map you're looking at: a pin in The Barrens shows on Kalimdor and The Barrens,
+  not on Ashenvale or Eastern Kingdoms. Click a pin (or its legend row) to set the game's map pin and a
+  TomTom arrow; right-click to rename or delete. `/blp pins` lists them, and an option hides them.
 
 ## 1.0.5 (2026-11-30)
 

@@ -149,6 +149,8 @@ local function setPin(p, title)
     return pinned, arrow
 end
 
+Waypoint.SetPin = setPin
+
 local function openMap(mapID)
     if not mapID then return end
     if OpenWorldMap then

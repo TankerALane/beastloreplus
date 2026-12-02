@@ -5,7 +5,7 @@ ignore = { "212", "213" } -- unused arguments / loop variables (event handler si
 
 globals = {
     "BeastLorePlusDB", "BeastLorePlusCharDB", "SLASH_BEASTLOREPLUS1", "SLASH_BEASTLOREPLUS2",
-    "SlashCmdList",
+    "SlashCmdList", "StaticPopupDialogs",
 }
 
 read_globals = {
@@ -19,6 +19,6 @@ read_globals = {
     "JoinTemporaryChannel", "JoinChannelByName", "LeaveChannelByName", "ChatFrame_RemoveChannel",
     "InterfaceOptions_AddCategory", "InterfaceOptionsFrame_OpenToCategory",
     "ERR_LEARN_SPELL_S", "SEARCH", "C_Map", "CreateVector2D", "UiMapPoint", "C_SuperTrack", "OpenWorldMap",
-    "WorldMapFrame", "ToggleWorldMap", "BOOKTYPE_PET", "NUM_CHAT_WINDOWS", "CLOSE",
+    "WorldMapFrame", "ToggleWorldMap", "StaticPopup_Show", "IsAltKeyDown", "BackdropTemplateMixin", "ACCEPT", "CANCEL", "BOOKTYPE_PET", "NUM_CHAT_WINDOWS", "CLOSE",
     "issecretvalue", "wipe", "tinsert", "time", "date",
 }

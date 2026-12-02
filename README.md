@@ -37,6 +37,12 @@ teaches, with its rank and a dot that says whether you need it.
   character (**Turn off Beast Lore Plus on this character**: no tooltip lines, no minimap button;
   `/blp` still opens the Finder).
 
+- **Map pins, for all your characters.** `/blp pin <label>` saves a pin where you stand; Alt+click the
+  world map to save one there. Pins show on the world map with their label, and a legend lists the
+  pins inside the map you're looking at (a Barrens pin shows on Kalimdor and The Barrens, not on
+  Ashenvale). Click a pin to set the game's map pin (and a TomTom arrow); right-click to rename or
+  delete. `/blp pins` lists them.
+
 ## Legend
 
 | Dot | Meaning |
@@ -67,6 +73,8 @@ turns yellow only after Beast Training has shown that ability once; until then i
 | `/blp` or `/beastloreplus` | Open the Ability Finder |
 | `/blp options` | Open the options |
 | `/blp minimap` | Show or hide the minimap button |
+| `/blp pin <label>` | Save a map pin where you stand (every character on the account sees it) |
+| `/blp pins` | List your map pins (Alt+click the world map to add one there) |
 | `/blp export` | Copy your captured tames and data conflicts, ready for a GitHub issue |
 | `/blp capture` | Record the pet you have out (target a wild beast of the same kind first) |
 | `/blp debug` | Show the target's NPC ID, the last Beast Lore lines and your Beast Training scan |
