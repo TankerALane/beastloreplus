@@ -66,10 +66,32 @@ local function contains(hay, needle)
     return hay and hay:lower():find(needle, 1, true) ~= nil
 end
 
--- The level used for "can learn now": the Level box, or the character's level.
+-- The level used for "can learn now": the Level box, or the hunter's level (on another class,
+-- the level of the hunter the dots are for).
 local function effectiveLevel()
     if state.level then return state.level end
+    if not BLP.isHunter and BLP.TrackedLevel and BLP.TrackedLevel() then return BLP.TrackedLevel() end
     return BLP.Plain(UnitLevel("player")) or 60
+end
+
+-- Has the hunter the dots are for opened Beast Training (so learned ranks are known)?
+local function trackedScanned()
+    local char = BLP.Tracked()
+    return char ~= nil and char.scanned and true or false
+end
+
+local function setLegend()
+    if not (frame and frame.legend) then return end
+    local char, who = BLP.Tracked()
+    if not char then
+        frame.legend:SetText(BLP.L.NO_HUNTER)
+        return
+    end
+    local g = BLP.DOT_GAP
+    frame.legend:SetText(("%s%s%s%sknown    %s%shigher rank known    %s%supgrade    %s%snot learned    %s%sopen Beast Training"):format(
+        who and (BLP.L.FOR_HUNTER:format(who) .. ":    ") or "",
+        BLP.DotString("known"), g, BLP.DotString("lower"), g, BLP.DotString("upgrade"), g,
+        BLP.DotString("missing"), g, BLP.DotString("unknown"), g))
 end
 
 -- "learned": this hunter knows the rank (green). "learnable": not learned, and the beast is at
@@ -328,7 +350,7 @@ local function updateRows()
     while #rows < needed do rows[#rows + 1] = createRow(frame.content) end
     local offset = frame.scroll:GetVerticalScroll()
     local first = math.floor(offset / ROW_H)
-    local showStatus = BLP.isHunter
+    local showStatus = BLP.Tracked() ~= nil
     for i, row in ipairs(rows) do
         local r = data[first + i]
         row:ClearAllPoints()
@@ -437,13 +459,15 @@ local function updateHeader()
             if r and r.tp then bits[#bits + 1] = r.tp .. " training points" end
             text = text .. " " .. L.RANK:format(state.rank)
             if #bits > 0 then text = text .. ": " .. table.concat(bits, ", ") end
-            if BLP.isHunter then
+            if BLP.Tracked() then
                 local s = BLP.Status(key, state.rank)
                 text = text .. "   " .. BLP.DotString(s) .. BLP.DOT_GAP .. BLP.StatusText(s)
             end
-        elseif BLP.isHunter and BLP.char and BLP.char.scanned then
-            local known = BLP.char.known[key]
-            text = text .. "   (you know " .. (known and L.RANK_SHORT:format(known) or "no rank") .. ")"
+        elseif trackedScanned() then
+            local char, who = BLP.Tracked()
+            local known = char.known and char.known[key]
+            text = text .. "   (" .. (who and (who .. " knows ") or "you know ")
+                .. (known and L.RANK_SHORT:format(known) or "no rank") .. ")"
         end
         frame.info:SetText(text .. ("  \226\128\148 %d result(s)"):format(resultCount))
     end
@@ -476,7 +500,7 @@ local function updateHeader()
         hb.label:SetTextColor(active and 1 or 1, active and 1 or 0.82, active and 1 or 0)
     end
     local max = key and BLP.MaxRank(key) or 0
-    local knownRank = (key and BLP.isHunter and BLP.char and BLP.char.scanned) and (BLP.char.known[key] or 0) or 0
+    local knownRank = (key and trackedScanned()) and ((BLP.Tracked().known or {})[key] or 0) or 0
     -- Only ranks with at least one beast under the current filters get a button (the selected
     -- rank always keeps its button); visible buttons close up so there are no gaps.
     local prev = rankButtons[1]
@@ -503,7 +527,7 @@ local function updateHeader()
     if not frame.levelBox:HasFocus() then
         frame.levelBox:SetText(tostring(effectiveLevel()))
     end
-    local canKnow = BLP.isHunter and BLP.char and BLP.char.scanned
+    local canKnow = trackedScanned()
     for toggleKey, cb in pairs(frame.toggles) do
         local enabled = toggleKey ~= "learned" or canKnow
         cb:SetEnabled(enabled and true or false)
@@ -512,7 +536,8 @@ local function updateHeader()
         cb:SetChecked(on)
         cb.label:SetTextColor(enabled and 1 or 0.5, enabled and 0.82 or 0.5, enabled and 0 or 0.5)
     end
-    frame.statusHeader:SetShown(BLP.isHunter)
+    frame.statusHeader:SetShown(BLP.Tracked() ~= nil)
+    setLegend()
 end
 
 local lastView
@@ -550,7 +575,7 @@ local function rowTooltip(row)
     if r.header then
         GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
         GameTooltip:AddLine(BLP.AbilityName(r.ability) .. " " .. L.RANK:format(r.rank))
-        if BLP.isHunter then
+        if BLP.Tracked() then
             local st = BLP.Status(r.ability, r.rank)
             local col = BLP.StatusColor(st)
             GameTooltip:AddLine(BLP.StatusText(st), col[1], col[2], col[3], true)
@@ -573,7 +598,7 @@ local function rowTooltip(row)
         GameTooltip:AddLine(prefix .. BLP.AbilityName(t.ability) .. " " .. L.RANK:format(t.rank), 1, 1, 1)
     end
     GameTooltip:AddLine(" ")
-    if BLP.isHunter then
+    if BLP.Tracked() then
         local s = BLP.Status(r.ability, r.rank)
         local col = BLP.StatusColor(s)
         GameTooltip:AddLine(BLP.StatusText(s), col[1], col[2], col[3], true)
@@ -984,14 +1009,7 @@ local function create()
     -- Legend
     local legend = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     legend:SetPoint("BOTTOMLEFT", right, 14)
-    if BLP.isHunter then
-        local g = BLP.DOT_GAP
-        legend:SetText(("%s%syou know it    %s%shigher rank known    %s%supgrade    %s%snot learned    %s%sopen Beast Training"):format(
-            BLP.DotString("known"), g, BLP.DotString("lower"), g, BLP.DotString("upgrade"), g,
-            BLP.DotString("missing"), g, BLP.DotString("unknown"), g))
-    else
-        legend:SetText("Learned status is shown on hunters only.")
-    end
+    f.legend = legend
     f:SetScript("OnShow", Finder.Refresh)
     frame = f
 end

@@ -37,6 +37,14 @@ Beasts with no known abilities say so. Nothing is added for beasts that can't be
 
 Prefer not to cast every time? Turn on **Show Beast Lore details without casting Beast Lore** in the options and simply hover a beast to see Tameable, Specialization, Diet and Pet Abilities. Specialization and Diet come built in for beasts already seen in game, are shared by other Beast Lore Plus users, and are learned per family from your own casts (cast Beast Lore once on any wolf and every wolf shows them). It's off by default.
 
+## On your other characters
+
+Your alts see it too. Other classes can't cast Beast Lore, so hovering a beast shows what it teaches straight away, with the dots of one of your hunters (**Pet Abilities — for Tarahawk**). Spot a beast your hunter needs while playing your warrior.
+
+- Each hunter is remembered when it logs in. The most recently played one is shown, or pick another with **Dots for** in the options.
+- The Ability Finder shows that hunter's dots and uses its level.
+- Don't want it on an alt? Turn off **Show Beast Lore Plus on non-hunter characters** for all of them, or **Turn off Beast Lore Plus on this character** for one.
+
 ## Ability Finder
 
 Type **/blp** or click the minimap button to search every pet ability and the beasts that teach it.
@@ -55,7 +63,7 @@ Type **/blp** or click the minimap button to search every pet ability and the be
 
 Forever redesigned hunter pets, and the database covers the new family abilities: Savage Rend, Tendon Rip, Pinch, Web, Swipe, Sonic Blast, Dismember, Dust Cloud, Mine! and Trickster's Dance. It also covers the Classic abilities (Bite, Claw, Dash, Dive, Cower and more).
 
-It has **435 beasts across 32 abilities**. Each entry is tagged **confirmed** (two independent sources agree, or a hunter confirmed it in game) or **unverified**.
+It has **438 beasts across 32 abilities**. Each entry is tagged **confirmed** (two independent sources agree, or a hunter confirmed it in game) or **unverified**.
 
 ## Your training, tracked per character
 
@@ -75,7 +83,7 @@ Shared messages contain only the beast's ID, name and family, its abilities and 
 ## Commands
 
 - **/blp**: open the Ability Finder
-- **/blp options**: settings (minimap button, sharing, details without casting, grey rows, NPC IDs)
+- **/blp options**: settings (minimap button, sharing, details without casting, non-hunter characters, grey rows, NPC IDs)
 - **/blp export**: copy your tames and data reports for a GitHub issue
 - **/blp capture**: record the pet you have out (target a wild beast of the same kind first)
 - **/blp debug**: troubleshooting information

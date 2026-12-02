@@ -8,6 +8,8 @@
 -- per creature family (BLP.db.loreFamily), so a beast never lored shows those of its family.
 -- Sources, in order: your own casts, the bundled Data/Lore.lua (lines seen in game, imported each
 -- release), then lines shared by other Beast Lore Plus users (2 different hunters must agree).
+-- Other classes cannot cast Beast Lore, so on them the details always show on mouseover, with the
+-- status dots of one of your hunters (BLP.Tracked).
 local _, BLP = ...
 local L = BLP.L
 
@@ -151,8 +153,14 @@ end
 local function appendSection(tooltip, npcId)
     local c = BLP.COLORS
     local db = BLP.db
+    local char, who = BLP.Tracked()
     tooltip:AddLine(" ")
-    tooltip:AddLine(L.PET_ABILITIES, c.gold[1], c.gold[2], c.gold[3])
+    if who then
+        tooltip:AddDoubleLine(L.PET_ABILITIES, L.FOR_HUNTER:format(who), c.gold[1], c.gold[2], c.gold[3],
+            c.grey[1], c.grey[2], c.grey[3])
+    else
+        tooltip:AddLine(L.PET_ABILITIES, c.gold[1], c.gold[2], c.gold[3])
+    end
 
     local teaches, source, extra = BLP.GetTeaches(npcId)
     local beast = source == "bundled" and extra or nil
@@ -172,8 +180,8 @@ local function appendSection(tooltip, npcId)
         local status = BLP.Status(t.ability, t.rank)
         if status == "unknown" then anyUnknown = true end
         if status ~= "unknown" or db.showUnknown then
-            local left = ("%s%s%s %s"):format(BLP.DotString(status), BLP.DOT_GAP, BLP.AbilityName(t.ability),
-                L.RANK:format(t.rank))
+            local dot = status and (BLP.DotString(status) .. BLP.DOT_GAP) or ""
+            local left = ("%s%s %s"):format(dot, BLP.AbilityName(t.ability), L.RANK:format(t.rank))
             local tag = tagFor(t, source, beast, extra, npcId)
             if tag then
                 tooltip:AddDoubleLine(left, tag, 1, 1, 1, c.grey[1], c.grey[2], c.grey[3])
@@ -183,7 +191,9 @@ local function appendSection(tooltip, npcId)
         end
     end
     if anyUnknown then
-        tooltip:AddLine(L.OPEN_TRAINING, c.grey[1], c.grey[2], c.grey[3], true)
+        tooltip:AddLine(who and L.OPEN_TRAINING_FOR:format(who) or L.OPEN_TRAINING, c.grey[1], c.grey[2], c.grey[3], true)
+    elseif not char and teaches and #teaches > 0 then
+        tooltip:AddLine(L.NO_HUNTER, c.grey[1], c.grey[2], c.grey[3], true)
     end
     if db.showNpcId then
         tooltip:AddLine("NPC ID: " .. npcId, c.grey[1], c.grey[2], c.grey[3])
@@ -336,7 +346,7 @@ function Lore.PrintZoneBeasts(zone)
 end
 
 local function process(tooltip, data, knownGUID, isRecheck)
-    if not BLP.isHunter or not BLP.db then return end
+    if not BLP.db or not BLP.Active() then return end
     local guid = knownGUID or tooltipGUID(tooltip, data)
     local npcId = BLP.NpcIdFromGUID(guid)
     if not npcId then
@@ -367,7 +377,8 @@ local function process(tooltip, data, knownGUID, isRecheck)
         appendSection(tooltip, npcId)
         return
     end
-    -- Optional: show the details on plain mouseover, without casting Beast Lore.
+    -- Optional on hunters: show the details on plain mouseover, without casting Beast Lore.
+    -- Always on other classes, which cannot cast it.
     -- With the game's tooltip data (TooltipDataProcessor) every line is already known, so the
     -- lines can be added straight away instead of a frame later (no flicker). Wait only when the
     -- data holds Beast Lore lines the tooltip has not drawn yet.
@@ -379,7 +390,8 @@ local function process(tooltip, data, knownGUID, isRecheck)
             if type(text) == "string" and isLoreLine(strip(text):lower()) then complete = false end
         end
     end
-    if BLP.db.alwaysShow and (isRecheck or complete or not C_Timer) then
+    local mouseover = BLP.db.alwaysShow or not BLP.isHunter
+    if mouseover and (isRecheck or complete or not C_Timer) then
         local cached = BLP.db.lore and BLP.db.lore[npcId]
         local bundled = BLP.LoreData and BLP.LoreData.beasts and BLP.LoreData.beasts[npcId]
         if cached and type(cached.lines) == "table" then
@@ -419,7 +431,6 @@ end
 Lore.Process = process
 
 BLP.OnInit(function()
-    if not BLP.isHunter then return end
     local hooked = false
     if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType then
         hooked = pcall(TooltipDataProcessor.AddTooltipPostCall, Enum.TooltipDataType.Unit,
@@ -430,9 +441,10 @@ BLP.OnInit(function()
         GameTooltip:HookScript("OnTooltipSetUnit", function(tooltip) process(tooltip, nil) end)
         Lore.hookType = "OnTooltipSetUnit"
     end
+    if not BLP.isHunter then return end
 
     BLP.On("UNIT_SPELLCAST_SUCCEEDED", function(unit, _, spellId)
-        if unit ~= "player" then return end
+        if unit ~= "player" or not BLP.Active() then return end
         spellId = BLP.Plain(spellId)
         if spellId == BEAST_LORE_SPELL then
             Lore.lastCast = { time = time(), npcId = BLP.NpcIdFromGUID(BLP.SafeUnitGUID("target")) }

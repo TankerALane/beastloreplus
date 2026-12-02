@@ -329,7 +329,7 @@ do
         function tip.GetUnit() return texts[1], "mouseover" end
         function tip.NumLines() return #tip.lines end
         function tip.AddLine(_, text, r, g, b) add(text, r, g, b) end
-        function tip.AddDoubleLine(_, text) add(text) end
+        function tip.AddDoubleLine(_, text, right) add(text) tip.lines[#tip.lines].right = right end
         function tip.IsShown() return false end
         function tip.Show() end
         local function plain(t) return (t:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
@@ -457,6 +457,69 @@ do
     BLP.Lore.Process(other, nil, "Creature-0-1-1-1-38-00000003", true)
     check(#other.lines == 2, "toggle on: unknown NPCs get nothing")
     BLP.db.alwaysShow = false
+
+    -- Other classes: details on mouseover (they cannot cast Beast Lore), with one of your hunters' dots
+    local savage = BLP.AbilityName("savage_rend") .. " " .. BLP.L.RANK:format(1)
+    local realChar = BeastLorePlusCharDB
+    BLP.isHunter = false
+    BeastLorePlusCharDB = { known = {} }
+    BLP.db.hunters = nil
+    check(BLP.Tracked() == nil and BLP.Status("bite", 1) == nil, "non-hunter, no hunter on the account: no status")
+    local alt = mockTip("TipH", { "Sunscale Screecher", "Level 13" })
+    BLP.Lore.Process(alt, nil, guid, true)
+    check(alt.has("Pet Abilities") and alt.has(BLP.L.NO_HUNTER), "non-hunter: shown on mouseover without the toggle")
+    check(alt.has(savage), "non-hunter without a hunter: abilities listed without dots")
+
+    BLP.db.hunters = {
+        ["Tarahawk-Realm"] = { name = "Tarahawk", realm = "Realm", lastSeen = 200, level = 30,
+                               char = { scanned = true, known = { savage_rend = 1 }, ranks = {}, verified = {} } },
+        ["Oldhunt-Realm"] = { name = "Oldhunt", realm = "Realm", lastSeen = 100, level = 12,
+                              char = { scanned = true, known = {}, ranks = {}, verified = {} } },
+        ["Broken"] = { name = "Broken" }, -- no char table: ignored
+    }
+    check(#BLP.Hunters() == 2, "hunters without training data are ignored")
+    check(select(2, BLP.Tracked()) == "Tarahawk" and BLP.Status("savage_rend", 1) == "known",
+        "non-hunter: dots for the most recently played hunter")
+    check(BLP.StatusText("known") == "Tarahawk knows this rank", "status text names the hunter")
+    check(BLP.TrackedLevel() == 30, "the hunter's level is used for 'can learn now'")
+    BLP.db.viewHunter = "Oldhunt-Realm"
+    check(select(2, BLP.Tracked()) == "Oldhunt" and BLP.Status("savage_rend", 1) == "missing", "the picked hunter wins")
+    BLP.db.viewHunter = "Gone-Realm"
+    check(select(2, BLP.Tracked()) == "Tarahawk", "a pick that no longer exists falls back to the most recent hunter")
+    BLP.db.viewHunter = nil
+    local alt2 = mockTip("TipI", { "Sunscale Screecher", "Level 13" })
+    BLP.Lore.Process(alt2, nil, guid, true)
+    local header
+    for _, fs in ipairs(alt2.lines) do if fs.text == "Pet Abilities" then header = fs end end
+    check(header and header.right == "for Tarahawk", "the section says whose dots they are")
+    check(not alt2.has(BLP.L.NO_HUNTER) and not alt2.has(savage), "with a hunter: dots, no 'log in on a hunter' line")
+
+    -- Off switches
+    BeastLorePlusCharDB.off = true
+    local offTip = mockTip("TipJ", { "Sunscale Screecher", "Level 13" })
+    BLP.Lore.Process(offTip, nil, guid, true)
+    check(not BLP.Active() and #offTip.lines == 2, "off on this character: nothing added")
+    BeastLorePlusCharDB.off = nil
+    BLP.db.otherClasses = false
+    local allOff = mockTip("TipK", { "Sunscale Screecher", "Level 13" })
+    BLP.Lore.Process(allOff, nil, guid, true)
+    check(not BLP.Active() and #allOff.lines == 2, "non-hunters off account-wide: nothing added")
+    BLP.isHunter = true
+    BeastLorePlusCharDB = realChar
+    check(BLP.Active(), "hunters stay on when non-hunters are off")
+    check(BLP.Tracked() == realChar and select(2, BLP.Tracked()) == nil, "a hunter shows its own training")
+    BLP.db.otherClasses = nil
+
+    -- A hunter registers itself so its other characters can show its training
+    UnitName = function() return "Me" end
+    GetRealmName = function() return "Realm" end
+    local realLevel = UnitLevel
+    UnitLevel = function() return 42 end
+    BLP.RegisterHunter()
+    local me = BLP.db.hunters["Me-Realm"]
+    check(me and me.char == BLP.char and me.level == 42 and me.name == "Me", "hunter registered account-wide")
+    BLP.db.hunters = nil
+    UnitName, GetRealmName, UnitLevel = nil, nil, realLevel
 end
 -- Learn message without a rank: take the rank the pet knows
 do

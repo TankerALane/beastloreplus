@@ -172,6 +172,17 @@ function Debug.Text()
     if #fams == 0 then add("  no families yet: cast Beast Lore on a beast") end
     add("")
 
+    add("== Your hunters (shown on other characters)")
+    local _, who = BLP.Tracked()
+    add(("active=%s otherClasses=%s off here=%s dots for=%s"):format(tostring(BLP.Active()),
+        tostring(BLP.db.otherClasses ~= false), tostring(BeastLorePlusCharDB and BeastLorePlusCharDB.off or false),
+        who or (BLP.isHunter and "this character" or "no hunter yet")))
+    for _, h in ipairs(BLP.Hunters()) do
+        add(("  %s level %s, last seen %s, Beast Training read=%s"):format(h.key, tostring(h.level),
+            h.lastSeen > 0 and date("%Y-%m-%d %H:%M", h.lastSeen) or "?", tostring(h.char.scanned)))
+    end
+    add("")
+
     add("== Beast Training (this character)")
     local char = BLP.char or {}
     add(("scanned=%s lastScan=%s"):format(tostring(char.scanned),

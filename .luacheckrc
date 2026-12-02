@@ -12,7 +12,7 @@ read_globals = {
     "C_AddOns", "C_ChatInfo", "C_EventUtils", "C_Spell", "C_SpellBook", "C_Timer", "C_TooltipInfo",
     "C_Trainer", "Enum", "LibStub", "MenuUtil", "Settings", "TooltipDataProcessor",
     "CreateFrame", "UnitCreatureFamily", "IsInInstance", "InCombatLockdown", "GetRealZoneText", "UIParent", "GameTooltip", "DEFAULT_CHAT_FRAME", "UISpecialFrames", "ChatFontNormal",
-    "UnitClass", "UnitCastingInfo", "UnitChannelInfo", "UnitGUID", "UnitName", "UnitLevel", "UnitCreatureType", "UnitFullName",
+    "UnitClass", "GetRealmName", "UnitCastingInfo", "UnitChannelInfo", "UnitGUID", "UnitName", "UnitLevel", "UnitCreatureType", "UnitFullName",
     "GetBuildInfo", "GetTime", "GetZoneText", "GetChannelName", "GetNormalizedRealmName", "IsInGuild",
     "GetNumTrainerServices", "GetTrainerServiceInfo", "GetNumCrafts", "GetCraftInfo",
     "GetCraftDisplaySkillLine", "HasPetSpells", "GetSpellBookItemName", "GetSpellInfo", "GetAddOnMetadata",

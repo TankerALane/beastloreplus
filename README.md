@@ -29,7 +29,13 @@ teaches, with its rank and a dot that says whether you need it.
   community sharing, showing details without casting Beast Lore (off by default; when on, hovering
   a beast shows its remembered Beast Lore lines, or its family's Specialization and Diet, and Pet Abilities), grey "?" rows, and NPC IDs (debug).
 
-Non-hunters can still open the Finder; it just has no status column.
+- **On your other characters.** Non-hunters can't cast Beast Lore, so on them hovering a beast shows
+  what it teaches straight away, with the dots of one of your hunters ("Pet Abilities — for Tarahawk").
+  Each hunter is remembered account-wide when it logs in; the most recently played one is shown, or
+  pick another with **Dots for** in the options. The Finder uses that hunter's dots and level too.
+  Turn it off for all non-hunters (**Show Beast Lore Plus on non-hunter characters**) or for one
+  character (**Turn off Beast Lore Plus on this character**: no tooltip lines, no minimap button;
+  `/blp` still opens the Finder).
 
 ## Legend
 

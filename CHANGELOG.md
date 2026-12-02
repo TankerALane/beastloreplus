@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Beast Lore Plus now works on every class. Non-hunters can't cast Beast Lore, so hovering a beast
+  shows what it teaches right away, with the dots of one of your hunters ("Pet Abilities — for
+  Tarahawk"). Hunters are remembered account-wide when they log in; the most recently played one is
+  used, or pick another with **Dots for** in the options. The Ability Finder shows that hunter's dots
+  and uses its level for "Can learn now".
+- New options: **Show Beast Lore Plus on non-hunter characters** (on by default, account-wide) and
+  **Turn off Beast Lore Plus on this character** (hides the tooltip lines and the minimap button).
+- `/blp debug` lists your hunters and which one the dots are for.
+
 ## 1.0.5 (2026-11-30)
 
 - Data from other players running Beast Lore Plus (tames and Beast Lore lines they shared over the

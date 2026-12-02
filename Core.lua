@@ -49,6 +49,15 @@ BLP.L = {
     STATUS_UPGRADE = "You know a lower rank: taming this beast is an upgrade",
     STATUS_MISSING = "You have not learned this ability",
     STATUS_UNKNOWN = "Unknown: open Beast Training once",
+    -- On other characters, the dots are for one of your hunters (%s = its name).
+    STATUS_KNOWN_FOR = "%s knows this rank",
+    STATUS_LOWER_FOR = "%s has a higher rank, but not this one",
+    STATUS_UPGRADE_FOR = "%s knows a lower rank: taming this beast is an upgrade",
+    STATUS_MISSING_FOR = "%s has not learned this ability",
+    STATUS_UNKNOWN_FOR = "Unknown: open Beast Training once on %s",
+    OPEN_TRAINING_FOR = "Open Beast Training on %s to see which of these they know.",
+    FOR_HUNTER = "for %s",
+    NO_HUNTER = "Log in on a hunter once to see which of these it knows.",
 }
 local L = BLP.L
 
@@ -230,16 +239,88 @@ end
 ---------------------------------------------------------------------------
 BLP.isHunter = false
 
+-- Your hunters, account-wide (BLP.db.hunters["Name-Realm"] = { name, realm, lastSeen, char }), so
+-- other characters can show what one of them needs. On a hunter, its entry's char is the same
+-- table as BLP.char, so it stays current; the saved copy is what alts read.
+local function playerKey()
+    local name = UnitName and BLP.Plain(UnitName("player"))
+    local realm = GetRealmName and BLP.Plain(GetRealmName())
+    if type(name) ~= "string" or name == "" then return nil end
+    return name .. "-" .. (type(realm) == "string" and realm or ""), name, realm
+end
+
+function BLP.RegisterHunter()
+    local db = BLP.db
+    if not (db and BLP.isHunter and BLP.char) then return end
+    local key, name, realm = playerKey()
+    if not key then return end
+    db.hunters = type(db.hunters) == "table" and db.hunters or {}
+    local level = UnitLevel and BLP.Plain(UnitLevel("player"))
+    db.hunters[key] = { name = name, realm = realm, lastSeen = time(), char = BLP.char,
+                        level = type(level) == "number" and level or nil }
+end
+
+-- Your hunters, most recently played first: { { key, name, realm, lastSeen, char }, ... }
+function BLP.Hunters()
+    local out = {}
+    for key, h in pairs(BLP.db and BLP.db.hunters or {}) do
+        if type(h) == "table" and type(h.char) == "table" and type(h.name) == "string" then
+            out[#out + 1] = { key = key, name = h.name, realm = h.realm, lastSeen = h.lastSeen or 0, char = h.char,
+                              level = h.level }
+        end
+    end
+    table.sort(out, function(a, b)
+        if a.lastSeen ~= b.lastSeen then return a.lastSeen > b.lastSeen end
+        return a.key < b.key
+    end)
+    return out
+end
+
+-- On another class: the hunter picked in the options (BLP.db.viewHunter), or else the one
+-- played most recently. nil if no hunter on this account has logged in with the addon.
+function BLP.TrackedHunter()
+    local list = BLP.Hunters()
+    local pick = BLP.db and BLP.db.viewHunter
+    for _, h in ipairs(list) do
+        if h.key == pick then return h end
+    end
+    return list[1]
+end
+
+-- The training the dots show: this character's on a hunter, else BLP.TrackedHunter()'s.
+-- Returns char, name (name is nil on a hunter: "you").
+function BLP.Tracked()
+    if BLP.isHunter then return BeastLorePlusCharDB, nil end
+    local h = BLP.TrackedHunter()
+    if h then return h.char, h.name end
+    return nil, nil
+end
+
+-- Level of the hunter the dots are for, when it is another character (nil otherwise).
+function BLP.TrackedLevel()
+    local h = not BLP.isHunter and BLP.TrackedHunter()
+    return h and h.level or nil
+end
+
+-- Is Beast Lore Plus shown on this character? Off per character, and on non-hunters also with
+-- the account-wide "Show on non-hunter characters" option.
+function BLP.Active()
+    local char = BeastLorePlusCharDB
+    if type(char) == "table" and char.off then return false end
+    if not BLP.isHunter and BLP.db and BLP.db.otherClasses == false then return false end
+    return true
+end
+
 -- "known" (green) | "lower" (yellow) | "upgrade" (orange) | "missing" (red) | "unknown" (grey ?)
--- | nil (not a hunter).
+-- | nil (no hunter to show: a non-hunter on an account where no hunter has logged in yet).
 -- Learning a higher rank does not teach the lower ones, so ranks are tracked one by one
 -- (char.ranks). Beast Training only lists the abilities the current pet's family can use, so a
 -- lower rank shows yellow only once Beast Training has listed that ability (char.verified);
 -- until then it stays green.
 function BLP.Status(key, rank)
-    if not BLP.isHunter then return nil end
-    local char = BeastLorePlusCharDB
-    if not char or not char.scanned then return "unknown" end
+    local char = BLP.Tracked()
+    if not char then return nil end
+    if not char.scanned then return "unknown" end
     local known = char.known and char.known[key] or 0
     if known == 0 then return "missing" end
     if rank > known then return "upgrade" end
@@ -290,6 +371,14 @@ function BLP.DotString(status, size)
 end
 
 function BLP.StatusText(status)
+    local _, who = BLP.Tracked()
+    if who then
+        if status == "known" then return L.STATUS_KNOWN_FOR:format(who) end
+        if status == "upgrade" then return L.STATUS_UPGRADE_FOR:format(who) end
+        if status == "lower" then return L.STATUS_LOWER_FOR:format(who) end
+        if status == "missing" then return L.STATUS_MISSING_FOR:format(who) end
+        return L.STATUS_UNKNOWN_FOR:format(who)
+    end
     if status == "known" then return L.STATUS_KNOWN end
     if status == "upgrade" then return L.STATUS_UPGRADE end
     if status == "lower" then return L.STATUS_LOWER end
@@ -344,6 +433,8 @@ local DEFAULTS = {
     showUnknown = true,
     showNpcId = false,
     alwaysShow = false, -- show the details on mouseover without casting Beast Lore
+    otherClasses = true, -- show Beast Lore Plus on non-hunter characters (mouseover, for one of your hunters)
+    hunters = {},       -- "Name-Realm" -> { name, realm, lastSeen, char } (see BLP.RegisterHunter)
     lore = {},          -- npcId -> Beast Lore lines seen last time
     loreFamily = {},    -- creature family -> Specialization / Diet lines seen last time
     npcFamily = {},     -- npcId -> creature family (from Beast Lore casts and tames)
@@ -403,6 +494,16 @@ BLP.On("ADDON_LOADED", function(name)
     BLP.char = BeastLorePlusCharDB
     local _, class = UnitClass("player")
     BLP.isHunter = (class == "HUNTER")
+    BLP.RegisterHunter()
+    if BLP.isHunter then
+        -- keep the level other characters see current (UnitLevel lags the event by a moment)
+        BLP.On("PLAYER_LEVEL_UP", function(level)
+            local key = playerKey()
+            local entry = key and BLP.db.hunters and BLP.db.hunters[key]
+            level = BLP.Plain(level)
+            if entry and type(level) == "number" then entry.level = level end
+        end)
+    end
     BLP.BuildIndexes()
     for _, fn in ipairs(BLP.initCallbacks) do
         local ok, err = pcall(fn)
