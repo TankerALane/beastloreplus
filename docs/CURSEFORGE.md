@@ -1,6 +1,7 @@
-<!-- The CurseForge project fields and description, kept here so they can be reviewed and updated
-     with each release. Paste the description (everything below the line) into the editor on
-     curseforge.com in Markdown mode. -->
+<!-- To paste into CurseForge: run `python -I scripts/curseforge_html.py`, then use the page's
+     "Copy summary" and "Copy description" buttons (the editor is rich text and doesn't read Markdown).
+     The CurseForge project fields and description are kept here so they can be reviewed and updated
+     with each release. The description is everything below the --- line. -->
 
 ## Project fields
 
