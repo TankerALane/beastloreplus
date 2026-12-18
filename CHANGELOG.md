@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.7 (unreleased)
+## 1.0.7 (2026-12-18)
 
 - More data shared by other Beast Lore Plus users is bundled (43 tames):
   - Corrected: Plains Prowler (Riverglades) teaches Bite 5, not Bite 6. Jungle Stalker and Young Jungle
