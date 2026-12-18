@@ -2,7 +2,10 @@
   "beasts": {
     "1015": {
       "family": "Raptor",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
       "tameable": true
     },
     "10581": {
@@ -10,14 +13,64 @@
       "lines": [],
       "tameable": true
     },
+    "1085": {
+      "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "1108": {
+      "family": "Gorilla",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fungus, Fruit"
+      ],
+      "tameable": true
+    },
     "1111": {
       "family": "Spider",
       "lines": [],
       "tameable": true
     },
+    "1150": {
+      "family": "Crocolisk",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "1151": {
+      "family": "Crocolisk",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "name": "Saltwater Crocolisk",
+      "tameable": true
+    },
+    "11735": {
+      "family": "Scorpid",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
     "1400": {
       "family": "Crocolisk",
       "lines": [],
+      "tameable": true
+    },
+    "14123": {
+      "family": "Turtle",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Fungus, Fruit, Raw Fish"
+      ],
+      "name": "Steeljaw Snapper",
       "tameable": true
     },
     "1417": {
@@ -27,6 +80,31 @@
     },
     "14222": {
       "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "14280": {
+      "family": "Bear",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
+      "name": "Big Samras",
+      "tameable": true
+    },
+    "14343": {
+      "family": "Bird of Prey",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "1553": {
+      "family": "Bat",
       "lines": [],
       "tameable": true
     },
@@ -66,9 +144,17 @@
       "lines": [],
       "tameable": true
     },
+    "2347": {
+      "lines": [],
+      "name": "Wild Gryphon",
+      "tameable": false
+    },
     "2348": {
       "family": "Spider",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
       "tameable": true
     },
     "2349": {
@@ -109,12 +195,18 @@
     },
     "2356": {
       "family": "Bear",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
       "tameable": true
     },
     "2384": {
       "family": "Cat",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
       "tameable": true
     },
     "2385": {
@@ -128,12 +220,63 @@
     },
     "2406": {
       "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "2407": {
+      "family": "Cat",
       "lines": [],
       "tameable": true
     },
     "2408": {
       "family": "Turtle",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Fungus, Fruit, Raw Fish"
+      ],
+      "tameable": true
+    },
+    "244525": {
+      "family": "Bear",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
+      "tameable": true
+    },
+    "249053": {
+      "family": "Bird of Prey",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "249224": {
+      "family": "Turtle",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Fungus, Fruit, Raw Fish"
+      ],
+      "tameable": true
+    },
+    "249474": {
+      "family": "Fox",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "2505": {
+      "family": "Turtle",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Fungus, Fruit, Raw Fish"
+      ],
       "tameable": true
     },
     "2544": {
@@ -144,6 +287,15 @@
       ],
       "tameable": true
     },
+    "255851": {
+      "family": "Boar",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
+      "name": "Mature Paletusk",
+      "tameable": true
+    },
     "2559": {
       "family": "Raptor",
       "lines": [
@@ -151,6 +303,11 @@
         "Diet: Meat"
       ],
       "name": "Highland Strider",
+      "tameable": true
+    },
+    "255901": {
+      "family": "Crab",
+      "lines": [],
       "tameable": true
     },
     "2560": {
@@ -168,12 +325,19 @@
     },
     "2561": {
       "family": "Raptor",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "name": "Highland Fleshstalker",
       "tameable": true
     },
     "2563": {
       "family": "Spider",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
       "tameable": true
     },
     "2565": {
@@ -184,12 +348,34 @@
       ],
       "tameable": true
     },
+    "256807": {
+      "family": "Crab",
+      "lines": [],
+      "tameable": true
+    },
+    "257017": {
+      "family": "Wolf",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "name": "Twilight Worg",
+      "tameable": true
+    },
     "2578": {
+      "family": "Carrion Bird",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "2579": {
       "family": "Carrion Bird",
       "lines": [],
       "tameable": true
     },
-    "2579": {
+    "2580": {
       "family": "Carrion Bird",
       "lines": [],
       "tameable": true
@@ -202,12 +388,45 @@
       ],
       "tameable": true
     },
+    "259046": {
+      "family": "Crocolisk",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
     "259054": {
       "family": "Cat",
       "lines": [
         "Specialization: Default",
         "Diet: Meat, Fish"
       ],
+      "name": "Wildplains Patriarch",
+      "tameable": true
+    },
+    "259055": {
+      "family": "Cat",
+      "lines": [],
+      "tameable": true
+    },
+    "259263": {
+      "family": "Wolf",
+      "lines": [],
+      "tameable": true
+    },
+    "259269": {
+      "family": "Carrion Bird",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "name": "High Plains Buzzard",
+      "tameable": true
+    },
+    "260235": {
+      "family": "Crab",
+      "lines": [],
       "tameable": true
     },
     "260803": {
@@ -222,6 +441,19 @@
     },
     "260809": {
       "family": "Turtle",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Fungus, Fruit, Raw Fish"
+      ],
+      "tameable": true
+    },
+    "263307": {
+      "lines": [],
+      "name": "Glade Viper",
+      "tameable": false
+    },
+    "263315": {
+      "family": "Cat",
       "lines": [],
       "tameable": true
     },
@@ -239,6 +471,21 @@
         "Specialization: Default",
         "Diet: Cheese, Fungus, Fruit"
       ],
+      "name": "Roving Tallstrider",
+      "tameable": true
+    },
+    "263380": {
+      "family": "Crocolisk",
+      "lines": [],
+      "tameable": true
+    },
+    "2635": {
+      "family": "Crocolisk",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "name": "Elder Saltwater Crocolisk",
       "tameable": true
     },
     "264079": {
@@ -258,6 +505,19 @@
     },
     "264083": {
       "family": "Spider",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "268831": {
+      "family": "Wolf",
+      "lines": [],
+      "tameable": true
+    },
+    "270664": {
+      "family": "Spider",
       "lines": [],
       "tameable": true
     },
@@ -270,6 +530,37 @@
       "name": "Marsh Owl",
       "tameable": true
     },
+    "2728": {
+      "family": "Wolf",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "name": "Feral Crag Coyote",
+      "tameable": true
+    },
+    "2729": {
+      "family": "Wolf",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "2732": {
+      "family": "Cat",
+      "lines": [],
+      "tameable": true
+    },
+    "2734": {
+      "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "name": "Ridge Stalker Patriarch",
+      "tameable": true
+    },
     "277881": {
       "family": "Bat",
       "lines": [
@@ -277,6 +568,24 @@
         "Diet: Fungus, Fruit"
       ],
       "name": "Bloodwing Bat",
+      "tameable": true
+    },
+    "2830": {
+      "family": "Carrion Bird",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "name": "Buzzard",
+      "tameable": true
+    },
+    "2831": {
+      "family": "Carrion Bird",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "name": "Giant Buzzard",
       "tameable": true
     },
     "2956": {
@@ -332,6 +641,11 @@
       ],
       "tameable": true
     },
+    "3127": {
+      "family": "Scorpid",
+      "lines": [],
+      "tameable": true
+    },
     "3226": {
       "family": "Scorpid",
       "lines": [],
@@ -380,6 +694,11 @@
         "Specialization: Default",
         "Diet: Meat"
       ],
+      "tameable": true
+    },
+    "3254": {
+      "family": "Raptor",
+      "lines": [],
       "tameable": true
     },
     "3255": {
@@ -493,7 +812,25 @@
       "name": "Ghostpaw Alpha",
       "tameable": true
     },
+    "4007": {
+      "family": "Spider",
+      "lines": [],
+      "tameable": true
+    },
+    "4009": {
+      "lines": [],
+      "name": "Raging Cliff Stormer",
+      "tameable": false
+    },
     "4117": {
+      "family": "Wind Serpent",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Cheese, Bread"
+      ],
+      "tameable": true
+    },
+    "4118": {
       "family": "Wind Serpent",
       "lines": [
         "Specialization: Default",
@@ -508,7 +845,10 @@
     },
     "4124": {
       "family": "Cat",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
       "tameable": true
     },
     "4126": {
@@ -535,6 +875,49 @@
     "4129": {
       "family": "Hyena",
       "lines": [],
+      "tameable": true
+    },
+    "4139": {
+      "family": "Scorpid",
+      "lines": [],
+      "tameable": true
+    },
+    "4140": {
+      "family": "Scorpid",
+      "lines": [],
+      "tameable": true
+    },
+    "4142": {
+      "family": "Turtle",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Fungus, Fruit, Raw Fish"
+      ],
+      "tameable": true
+    },
+    "4143": {
+      "family": "Turtle",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Fungus, Fruit, Raw Fish"
+      ],
+      "tameable": true
+    },
+    "4144": {
+      "family": "Turtle",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Fungus, Fruit, Raw Fish"
+      ],
+      "name": "Sparkleshell Borer",
+      "tameable": true
+    },
+    "4154": {
+      "family": "Carrion Bird",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
       "tameable": true
     },
     "4158": {
@@ -598,6 +981,22 @@
       ],
       "tameable": true
     },
+    "4725": {
+      "family": "Tallstrider",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Cheese, Fungus, Fruit"
+      ],
+      "tameable": true
+    },
+    "5268": {
+      "family": "Bear",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
+      "tameable": true
+    },
     "5272": {
       "family": "Bear",
       "lines": [
@@ -611,6 +1010,44 @@
       "lines": [
         "Specialization: Default",
         "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "5422": {
+      "family": "Scorpid",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "name": "Scorpid Hunter",
+      "tameable": true
+    },
+    "5424": {
+      "family": "Scorpid",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "5865": {
+      "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "681": {
+      "family": "Cat",
+      "lines": [],
+      "tameable": true
+    },
+    "682": {
+      "family": "Cat",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
       ],
       "tameable": true
     },
@@ -630,11 +1067,85 @@
       ],
       "tameable": true
     },
+    "685": {
+      "family": "Raptor",
+      "lines": [],
+      "tameable": true
+    },
+    "686": {
+      "family": "Raptor",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "name": "Lashtail Raptor",
+      "tameable": true
+    },
+    "6867": {
+      "family": "Hyena",
+      "lines": [],
+      "tameable": true
+    },
+    "687": {
+      "family": "Raptor",
+      "lines": [],
+      "tameable": true
+    },
+    "698": {
+      "family": "Cat",
+      "lines": [],
+      "tameable": true
+    },
+    "7098": {
+      "family": "Bird of Prey",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "7099": {
+      "family": "Bird of Prey",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
     "731": {
       "family": "Cat",
       "lines": [
         "Specialization: Default",
         "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "736": {
+      "family": "Cat",
+      "lines": [],
+      "tameable": true
+    },
+    "7443": {
+      "family": "Bear",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
+      "tameable": true
+    },
+    "7455": {
+      "family": "Bird of Prey",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "7456": {
+      "family": "Bird of Prey",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
       ],
       "tameable": true
     },
@@ -644,6 +1155,79 @@
         "Specialization: Default",
         "Diet: Meat, Fish"
       ],
+      "tameable": true
+    },
+    "855": {
+      "family": "Raptor",
+      "lines": [],
+      "tameable": true
+    },
+    "856": {
+      "family": "Raptor",
+      "lines": [],
+      "tameable": true
+    },
+    "8956": {
+      "family": "Bear",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
+      "tameable": true
+    },
+    "8958": {
+      "family": "Bear",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
+      "tameable": true
+    },
+    "8959": {
+      "family": "Wolf",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "8960": {
+      "family": "Wolf",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "905": {
+      "lines": [],
+      "name": "Sharptooth Frenzy",
+      "tameable": false
+    },
+    "923": {
+      "family": "Wolf",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "9694": {
+      "family": "Wolf",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "976": {
+      "family": "Cat",
+      "lines": [],
+      "tameable": true
+    },
+    "977": {
+      "family": "Cat",
+      "lines": [],
       "tameable": true
     }
   },
@@ -680,6 +1264,10 @@
       "Specialization: Default",
       "Diet: Meat, Fish"
     ],
+    "Fox": [
+      "Specialization: Default",
+      "Diet: Meat"
+    ],
     "Gorilla": [
       "Specialization: Default",
       "Diet: Fungus, Fruit"
@@ -689,6 +1277,10 @@
       "Diet: Meat, Fruit"
     ],
     "Raptor": [
+      "Specialization: Default",
+      "Diet: Meat"
+    ],
+    "Scorpid": [
       "Specialization: Default",
       "Diet: Meat"
     ],

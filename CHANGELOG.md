@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.7 (unreleased)
+
+- More data shared by other Beast Lore Plus users is bundled (43 tames):
+  - Corrected: Plains Prowler (Riverglades) teaches Bite 5, not Bite 6. Jungle Stalker and Young Jungle
+    Stalker teach Savage Rend 3, not 2. Winterspring Owl teaches Dive 3 and Mine! 4, and Winterspring
+    Screecher teaches Claw 8 and Mine! 5. Vuldren Alpha teaches nothing.
+  - Newly found: Silt Crawler also teaches Pinch 3, Angerclaw Mauler also teaches Swipe 4, and Hyjal Bear
+    teaches Swipe 4.
+  - Now confirmed in game: Shadow Panther, Giant Grizzled Bear, Ursius, Ta'shkal, Mature Paletusk,
+    Freshwater Crocolisk, High Plains Buzzard, Roving Tallstrider and Vale Screamer.
+  - Teach nothing: Vicious Gray Bear, Highland Strider, Vilebranch Wolf Pup, Giant Ashenvale Bear,
+    Needles Cougar, Frostsaber, Shardtooth Mauler, Ornery Galestrider and Shadowgale Shriekling.
+  - The database now has 449 beasts, and Beast Lore lines cover 175 beasts in 18 families.
+
 ## 1.0.6 (2026-12-02)
 
 - Beast Lore Plus now works on every class. Non-hunters can't cast Beast Lore, so hovering a beast
