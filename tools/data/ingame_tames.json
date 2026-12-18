@@ -80,7 +80,7 @@
     {"npcId": 10806, "name": "Ursius", "zone": "Winterspring", "teaches": [{"ability": "claw", "rank": 8}, {"ability": "swipe", "rank": 5}], "date": "2026-12-10", "by": "shared by another addon user"},
     {"npcId": 244525, "name": "Hyjal Bear", "zone": "Mount Hyjal", "teaches": [{"ability": "swipe", "rank": 4}], "date": "2026-12-18", "by": "shared by another addon user"},
     {"npcId": 250874, "name": "Vuldren Alpha", "zone": "Zephras Isle", "teaches": [], "date": "2026-12-04", "by": "shared by another addon user"},
-    {"npcId": 251707, "name": "Ornery Galestrider", "teaches": [], "date": "2026-12-04", "by": "shared by another addon user"},
+    {"npcId": 251707, "name": "Ornery Galestrider", "zone": "Zephras Isle", "teaches": [], "date": "2026-12-04", "by": "shared by another addon user"},
     {"npcId": 255851, "name": "Mature Paletusk", "level": 39, "zone": "Riverglades", "teaches": [{"ability": "charge", "rank": 4}], "date": "2026-12-18", "by": "addon user (own tame), client 71542"},
     {"npcId": 256092, "name": "Shadowgale Shriekling", "zone": "Zephras Isle", "teaches": [], "date": "2026-12-05", "by": "shared by another addon user"},
     {"npcId": 259046, "name": "Freshwater Crocolisk", "level": 39, "zone": "Riverglades", "teaches": [{"ability": "dismember", "rank": 3}], "date": "2026-12-18", "by": "addon user (own tame), client 71542"},

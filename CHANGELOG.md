@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Ornery Galestrider is listed in Zephras Isle.
+
 ## 1.0.7 (2026-12-18)
 
 - More data shared by other Beast Lore Plus users is bundled (43 tames):

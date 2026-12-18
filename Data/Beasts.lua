@@ -398,7 +398,7 @@ BLP.Beasts = {
   [250937] = { name = "Ursera Scavenger", minLevel = 4, maxLevel = 4, zones = { "Zephras Isle" }, teaches = { { ability = "claw", rank = 1, conf = "unverified" } }, conf = "unverified" },
   [251115] = { name = "Urs'anah", minLevel = 5, maxLevel = 5, zones = { "Zephras Isle" }, teaches = { { ability = "claw", rank = 1, conf = "unverified" } }, conf = "unverified" },
   [251245] = { name = "Prideclaw", minLevel = 5, maxLevel = 5, zones = { "Zephras Isle" }, teaches = { { ability = "cower", rank = 1 } }, conf = "confirmed" },
-  [251707] = { name = "Ornery Galestrider", zones = {  }, teaches = {  }, conf = "confirmed" },
+  [251707] = { name = "Ornery Galestrider", zones = { "Zephras Isle" }, teaches = {  }, conf = "confirmed" },
   [253282] = { name = "Shriekling Fledgling", minLevel = 8, maxLevel = 9, zones = { "Zephras Isle" }, teaches = { { ability = "cower", rank = 1, conf = "unverified" } }, conf = "unverified" },
   [254588] = { name = "Windsong Crawler", minLevel = 8, maxLevel = 9, zones = { "Zephras Isle" }, teaches = { { ability = "claw", rank = 2, conf = "unverified" } }, conf = "unverified" },
   [254589] = { name = "Vulgara the Insatiable", minLevel = 8, maxLevel = 8, zones = { "Zephras Isle" }, teaches = { { ability = "bite", rank = 2, conf = "unverified" } }, conf = "unverified" },
