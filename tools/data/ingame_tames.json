@@ -88,6 +88,19 @@
     {"npcId": 263348, "name": "Roving Tallstrider", "level": 37, "zone": "Riverglades", "teaches": [{"ability": "cower", "rank": 4}, {"ability": "dust_cloud", "rank": 3}], "date": "2026-12-18", "by": "addon user (own tame), client 71542"},
     {"npcId": 268231, "name": "Ta'shkal", "zone": "Mount Hyjal", "teaches": [{"ability": "cower", "rank": 6}, {"ability": "prowl", "rank": 3}], "date": "2026-12-18", "by": "shared by another addon user"},
     {"npcId": 268831, "name": "Plains Prowler", "level": 39, "zone": "Riverglades", "teaches": [{"ability": "bite", "rank": 5}], "date": "2026-12-18", "by": "addon user (own tame), client 71542"},
-    {"npcId": 272401, "name": "Vale Screamer", "zone": "Feralas", "teaches": [{"ability": "dive", "rank": 3}, {"ability": "lightning_breath", "rank": 6}], "date": "2026-12-10", "by": "shared by another addon user"}
+    {"npcId": 272401, "name": "Vale Screamer", "zone": "Feralas", "teaches": [{"ability": "dive", "rank": 3}, {"ability": "lightning_breath", "rank": 6}], "date": "2026-12-10", "by": "shared by another addon user"},
+    {"npcId": 1108, "name": "Mistvale Gorilla", "zone": "Stranglethorn Vale", "teaches": [{"ability": "thunderstomp", "rank": 1}], "date": "2026-12-29", "by": "shared by another addon user"},
+    {"npcId": 2349, "name": "Giant Moss Creeper", "zone": "Hillsbrad Foothills", "teaches": [{"ability": "bite", "rank": 4}, {"ability": "web", "rank": 2}], "date": "2026-12-28", "by": "shared by another addon user"},
+    {"npcId": 2406, "name": "Mountain Lion", "zone": "Alterac Mountains", "teaches": [{"ability": "prowl", "rank": 1}], "date": "2026-12-29", "by": "shared by another addon user"},
+    {"npcId": 2729, "name": "Elder Crag Coyote", "zone": "Badlands", "teaches": [{"ability": "dash", "rank": 1}, {"ability": "furious_howl", "rank": 2}], "date": "2026-12-29", "by": "shared by another addon user"},
+    {"npcId": 4694, "name": "Dread Ripper", "zone": "Desolace", "teaches": [{"ability": "screech", "rank": 2}], "date": "2026-12-28", "by": "shared by another addon user"},
+    {"npcId": 5422, "name": "Scorpid Hunter", "level": 40, "zone": "Tanaris", "teaches": [{"ability": "claw", "rank": 6}, {"ability": "scorpid_poison", "rank": 3}], "date": "2026-12-29", "by": "addon user (own tame), client 71619"},
+    {"npcId": 5428, "name": "Roc", "level": 42, "zone": "Tanaris", "teaches": [{"ability": "dive", "rank": 2}], "date": "2026-12-29", "by": "addon user (own tame), client 71619"},
+    {"npcId": 7432, "name": "Frostsaber Stalker", "zone": "Winterspring", "teaches": [{"ability": "dash", "rank": 3}, {"ability": "prowl", "rank": 3}], "date": "2026-12-23", "by": "shared by another addon user"},
+    {"npcId": 7434, "name": "Frostsaber Pride Watcher", "zone": "Winterspring", "teaches": [], "date": "2026-12-23", "by": "shared by another addon user"},
+    {"npcId": 7446, "name": "Rabid Shardtooth", "zone": "Winterspring", "teaches": [{"ability": "bite", "rank": 8}, {"ability": "swipe", "rank": 5}], "date": "2026-12-23", "by": "shared by another addon user"},
+    {"npcId": 258331, "name": "Young Paletusk", "zone": "Riverglades", "teaches": [{"ability": "charge", "rank": 4}], "date": "2026-12-18", "by": "shared by another addon user"},
+    {"npcId": 258522, "name": "Sootfur", "zone": "Riverglades", "teaches": [{"ability": "bite", "rank": 5}], "date": "2026-12-29", "by": "shared by another addon user"},
+    {"npcId": 263315, "name": "Ombassa", "zone": "Riverglades", "teaches": [{"ability": "dash", "rank": 2}], "date": "2026-12-29", "by": "shared by another addon user"}
   ]
 }

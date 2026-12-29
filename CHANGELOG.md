@@ -1,9 +1,15 @@
 # Changelog
 
-## Unreleased
+## 1.0.8 (2026-12-29)
 
 - Fixed a Lua error (Finder.lua:91) that stopped the Ability Finder from opening or refreshing since 1.0.6.
-- Ornery Galestrider is listed in Zephras Isle.
+- More data shared by other Beast Lore Plus users is bundled (13 tames):
+  - New: Rabid Shardtooth (Winterspring) teaches Bite 8 and Swipe 5. Frostsaber Pride Watcher
+    (Winterspring) teaches nothing.
+  - Now confirmed in game: Giant Moss Creeper (Bite 4, Web 2), Young Paletusk (Charge 4), Sootfur
+    (Bite 5) and Ombassa (Dash 2).
+  - Ornery Galestrider is listed in Zephras Isle.
+  - The database now has 451 beasts, and Beast Lore lines cover 197 beasts in 18 families.
 
 ## 1.0.7 (2026-12-18)
 

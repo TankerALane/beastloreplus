@@ -34,6 +34,14 @@
       "lines": [],
       "tameable": true
     },
+    "1114": {
+      "family": "Gorilla",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fungus, Fruit"
+      ],
+      "tameable": true
+    },
     "1150": {
       "family": "Crocolisk",
       "lines": [
@@ -56,6 +64,14 @@
       "lines": [
         "Specialization: Default",
         "Diet: Meat"
+      ],
+      "tameable": true
+    },
+    "1189": {
+      "family": "Bear",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
       ],
       "tameable": true
     },
@@ -228,7 +244,10 @@
     },
     "2407": {
       "family": "Cat",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish"
+      ],
       "tameable": true
     },
     "2408": {
@@ -287,6 +306,11 @@
       ],
       "tameable": true
     },
+    "254588": {
+      "family": "Crab",
+      "lines": [],
+      "tameable": true
+    },
     "255851": {
       "family": "Boar",
       "lines": [
@@ -340,6 +364,11 @@
       ],
       "tameable": true
     },
+    "256492": {
+      "family": "Tallstrider",
+      "lines": [],
+      "tameable": true
+    },
     "2565": {
       "family": "Spider",
       "lines": [
@@ -360,6 +389,11 @@
         "Diet: Meat"
       ],
       "name": "Twilight Worg",
+      "tameable": true
+    },
+    "257056": {
+      "family": "Carrion Bird",
+      "lines": [],
       "tameable": true
     },
     "2578": {
@@ -422,6 +456,11 @@
         "Diet: Meat, Fish"
       ],
       "name": "High Plains Buzzard",
+      "tameable": true
+    },
+    "260225": {
+      "family": "Wolf",
+      "lines": [],
       "tameable": true
     },
     "260235": {
@@ -511,6 +550,41 @@
       ],
       "tameable": true
     },
+    "265760": {
+      "family": "Tallstrider",
+      "lines": [],
+      "tameable": true
+    },
+    "265761": {
+      "family": "Tallstrider",
+      "lines": [],
+      "tameable": true
+    },
+    "265762": {
+      "family": "Tallstrider",
+      "lines": [],
+      "tameable": true
+    },
+    "266862": {
+      "family": "Boar",
+      "lines": [],
+      "tameable": true
+    },
+    "267304": {
+      "family": "Tallstrider",
+      "lines": [],
+      "tameable": true
+    },
+    "267305": {
+      "family": "Tallstrider",
+      "lines": [],
+      "tameable": true
+    },
+    "267306": {
+      "family": "Tallstrider",
+      "lines": [],
+      "tameable": true
+    },
     "268831": {
       "family": "Wolf",
       "lines": [],
@@ -518,7 +592,10 @@
     },
     "270664": {
       "family": "Spider",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
       "tameable": true
     },
     "272389": {
@@ -641,6 +718,14 @@
       ],
       "tameable": true
     },
+    "3100": {
+      "family": "Boar",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit"
+      ],
+      "tameable": true
+    },
     "3127": {
       "family": "Scorpid",
       "lines": [],
@@ -654,6 +739,11 @@
     "3239": {
       "lines": [],
       "tameable": false
+    },
+    "3241": {
+      "family": "Cat",
+      "lines": [],
+      "tameable": true
     },
     "3244": {
       "family": "Tallstrider",
@@ -712,6 +802,11 @@
         "Specialization: Default",
         "Diet: Meat"
       ],
+      "tameable": true
+    },
+    "3415": {
+      "family": "Cat",
+      "lines": [],
       "tameable": true
     },
     "3424": {
@@ -792,7 +887,10 @@
     },
     "3820": {
       "family": "Spider",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
       "tameable": true
     },
     "3823": {
@@ -821,6 +919,14 @@
       "lines": [],
       "name": "Raging Cliff Stormer",
       "tameable": false
+    },
+    "4011": {
+      "family": "Wind Serpent",
+      "lines": [
+        "Specialization: Default",
+        "Diet: Fish, Cheese, Bread"
+      ],
+      "tameable": true
     },
     "4117": {
       "family": "Wind Serpent",
@@ -884,7 +990,10 @@
     },
     "4140": {
       "family": "Scorpid",
-      "lines": [],
+      "lines": [
+        "Specialization: Default",
+        "Diet: Meat"
+      ],
       "tameable": true
     },
     "4142": {
@@ -926,6 +1035,11 @@
         "Specialization: Default",
         "Diet: Meat, Fish"
       ],
+      "tameable": true
+    },
+    "416": {
+      "family": "Imp",
+      "lines": [],
       "tameable": true
     },
     "417": {
@@ -1013,6 +1127,11 @@
       ],
       "tameable": true
     },
+    "5419": {
+      "lines": [],
+      "name": "Glasshide Basilisk",
+      "tameable": false
+    },
     "5422": {
       "family": "Scorpid",
       "lines": [
@@ -1030,11 +1149,28 @@
       ],
       "tameable": true
     },
+    "5425": {
+      "family": "Hyena",
+      "lines": [],
+      "tameable": true
+    },
+    "5428": {
+      "family": "Carrion Bird",
+      "lines": [],
+      "tameable": true
+    },
     "5865": {
       "family": "Cat",
       "lines": [
         "Specialization: Default",
         "Diet: Meat, Fish"
+      ],
+      "tameable": true
+    },
+    "6507": {
+      "family": "Raptor",
+      "lines": [
+        "Diet: Meat"
       ],
       "tameable": true
     },

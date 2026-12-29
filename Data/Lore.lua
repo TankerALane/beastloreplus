@@ -26,6 +26,7 @@ BLP.LoreData = {
   },
   -- npcId -> { tameable, family, lines }
   beasts = {
+    [416] = { tameable = true, family = "Imp" },
     [417] = { tameable = true, family = "Felhunter" },
     [681] = { tameable = true, family = "Cat" },
     [682] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
@@ -48,8 +49,10 @@ BLP.LoreData = {
     [1085] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
     [1108] = { tameable = true, family = "Gorilla", lines = { "Specialization: Default", "Diet: Fungus, Fruit" } },
     [1111] = { tameable = true, family = "Spider" },
+    [1114] = { tameable = true, family = "Gorilla", lines = { "Specialization: Default", "Diet: Fungus, Fruit" } },
     [1150] = { tameable = true, family = "Crocolisk", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
     [1151] = { tameable = true, family = "Crocolisk", lines = { "Specialization: Default", "Diet: Meat, Fish" } },  -- Saltwater Crocolisk
+    [1189] = { tameable = true, family = "Bear", lines = { "Specialization: Default", "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit" } },
     [1400] = { tameable = true, family = "Crocolisk" },
     [1417] = { tameable = true, family = "Crocolisk" },
     [1553] = { tameable = true, family = "Bat" },
@@ -69,7 +72,7 @@ BLP.LoreData = {
     [2384] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
     [2385] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },  -- Feral Mountain Lion
     [2406] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
-    [2407] = { tameable = true, family = "Cat" },
+    [2407] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
     [2408] = { tameable = true, family = "Turtle", lines = { "Specialization: Default", "Diet: Fish, Fungus, Fruit, Raw Fish" } },
     [2505] = { tameable = true, family = "Turtle", lines = { "Specialization: Default", "Diet: Fish, Fungus, Fruit, Raw Fish" } },
     [2544] = { tameable = true, family = "Crab", lines = { "Specialization: Default", "Diet: Fish, Bread, Fungus, Fruit" } },
@@ -95,9 +98,11 @@ BLP.LoreData = {
     [2970] = { tameable = true, family = "Carrion Bird" },
     [2971] = { tameable = true, family = "Carrion Bird", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
     [3035] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
+    [3100] = { tameable = true, family = "Boar", lines = { "Specialization: Default", "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit" } },
     [3127] = { tameable = true, family = "Scorpid" },
     [3226] = { tameable = true, family = "Scorpid" },
     [3239] = { tameable = false },
+    [3241] = { tameable = true, family = "Cat" },
     [3244] = { tameable = true, family = "Tallstrider" },
     [3245] = { tameable = true, family = "Tallstrider", lines = { "Specialization: Default", "Diet: Cheese, Fungus, Fruit" } },
     [3246] = { tameable = true, family = "Tallstrider" },
@@ -107,6 +112,7 @@ BLP.LoreData = {
     [3254] = { tameable = true, family = "Raptor" },
     [3255] = { tameable = true, family = "Raptor" },
     [3256] = { tameable = true, family = "Raptor", lines = { "Specialization: Default", "Diet: Meat" } },
+    [3415] = { tameable = true, family = "Cat" },
     [3424] = { tameable = true, family = "Wind Serpent", lines = { "Specialization: Default", "Diet: Fish, Cheese, Bread" } },
     [3425] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
     [3466] = { tameable = false },
@@ -119,11 +125,12 @@ BLP.LoreData = {
     [3812] = { tameable = true, family = "Crab", lines = { "Specialization: Default", "Diet: Fish, Bread, Fungus, Fruit" } },
     [3818] = { tameable = false },  -- Elder Shadowhorn Stag
     [3819] = { tameable = true, family = "Spider" },
-    [3820] = { tameable = true, family = "Spider" },
+    [3820] = { tameable = true, family = "Spider", lines = { "Specialization: Default", "Diet: Meat" } },
     [3823] = { tameable = true, family = "Wolf", lines = { "Specialization: Default", "Diet: Meat" } },
     [3825] = { tameable = true, family = "Wolf", lines = { "Specialization: Default", "Diet: Meat" } },  -- Ghostpaw Alpha
     [4007] = { tameable = true, family = "Spider" },
     [4009] = { tameable = false },  -- Raging Cliff Stormer
+    [4011] = { tameable = true, family = "Wind Serpent", lines = { "Specialization: Default", "Diet: Fish, Cheese, Bread" } },
     [4117] = { tameable = true, family = "Wind Serpent", lines = { "Specialization: Default", "Diet: Fish, Cheese, Bread" } },
     [4118] = { tameable = true, family = "Wind Serpent", lines = { "Specialization: Default", "Diet: Fish, Cheese, Bread" } },
     [4119] = { tameable = true, family = "Wind Serpent" },
@@ -133,7 +140,7 @@ BLP.LoreData = {
     [4128] = { tameable = true, family = "Hyena" },
     [4129] = { tameable = true, family = "Hyena" },
     [4139] = { tameable = true, family = "Scorpid" },
-    [4140] = { tameable = true, family = "Scorpid" },
+    [4140] = { tameable = true, family = "Scorpid", lines = { "Specialization: Default", "Diet: Meat" } },
     [4142] = { tameable = true, family = "Turtle", lines = { "Specialization: Default", "Diet: Fish, Fungus, Fruit, Raw Fish" } },
     [4143] = { tameable = true, family = "Turtle", lines = { "Specialization: Default", "Diet: Fish, Fungus, Fruit, Raw Fish" } },
     [4144] = { tameable = true, family = "Turtle", lines = { "Specialization: Default", "Diet: Fish, Fungus, Fruit, Raw Fish" } },  -- Sparkleshell Borer
@@ -149,9 +156,13 @@ BLP.LoreData = {
     [5268] = { tameable = true, family = "Bear", lines = { "Specialization: Default", "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit" } },
     [5272] = { tameable = true, family = "Bear", lines = { "Specialization: Default", "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit" } },
     [5286] = { tameable = true, family = "Wolf", lines = { "Specialization: Default", "Diet: Meat" } },
+    [5419] = { tameable = false },  -- Glasshide Basilisk
     [5422] = { tameable = true, family = "Scorpid", lines = { "Specialization: Default", "Diet: Meat" } },  -- Scorpid Hunter
     [5424] = { tameable = true, family = "Scorpid", lines = { "Specialization: Default", "Diet: Meat" } },
+    [5425] = { tameable = true, family = "Hyena" },
+    [5428] = { tameable = true, family = "Carrion Bird" },
     [5865] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
+    [6507] = { tameable = true, family = "Raptor", lines = { "Diet: Meat" } },
     [6867] = { tameable = true, family = "Hyena" },
     [7098] = { tameable = true, family = "Bird of Prey", lines = { "Specialization: Default", "Diet: Meat" } },
     [7099] = { tameable = true, family = "Bird of Prey", lines = { "Specialization: Default", "Diet: Meat" } },
@@ -173,17 +184,21 @@ BLP.LoreData = {
     [249053] = { tameable = true, family = "Bird of Prey", lines = { "Specialization: Default", "Diet: Meat" } },
     [249224] = { tameable = true, family = "Turtle", lines = { "Specialization: Default", "Diet: Fish, Fungus, Fruit, Raw Fish" } },
     [249474] = { tameable = true, family = "Fox", lines = { "Specialization: Default", "Diet: Meat" } },
+    [254588] = { tameable = true, family = "Crab" },
     [255851] = { tameable = true, family = "Boar", lines = { "Specialization: Default", "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit" } },  -- Mature Paletusk
     [255901] = { tameable = true, family = "Crab" },
     [256092] = { tameable = true, family = "Bird of Prey", lines = { "Specialization: Default", "Diet: Meat" } },
+    [256492] = { tameable = true, family = "Tallstrider" },
     [256807] = { tameable = true, family = "Crab" },
     [257017] = { tameable = true, family = "Wolf", lines = { "Specialization: Default", "Diet: Meat" } },  -- Twilight Worg
+    [257056] = { tameable = true, family = "Carrion Bird" },
     [258331] = { tameable = true, family = "Boar", lines = { "Specialization: Default", "Diet: Meat, Fish, Cheese, Bread, Fungus, Fruit" } },
     [259046] = { tameable = true, family = "Crocolisk", lines = { "Specialization: Default", "Diet: Meat, Fish" } },
     [259054] = { tameable = true, family = "Cat", lines = { "Specialization: Default", "Diet: Meat, Fish" } },  -- Wildplains Patriarch
     [259055] = { tameable = true, family = "Cat" },
     [259263] = { tameable = true, family = "Wolf" },
     [259269] = { tameable = true, family = "Carrion Bird", lines = { "Specialization: Default", "Diet: Meat, Fish" } },  -- High Plains Buzzard
+    [260225] = { tameable = true, family = "Wolf" },
     [260235] = { tameable = true, family = "Crab" },
     [260803] = { tameable = true, family = "Spider" },
     [260804] = { tameable = true, family = "Spider" },
@@ -197,8 +212,15 @@ BLP.LoreData = {
     [264081] = { tameable = true, family = "Spider" },
     [264082] = { tameable = true, family = "Spider" },
     [264083] = { tameable = true, family = "Spider", lines = { "Specialization: Default", "Diet: Meat" } },
+    [265760] = { tameable = true, family = "Tallstrider" },
+    [265761] = { tameable = true, family = "Tallstrider" },
+    [265762] = { tameable = true, family = "Tallstrider" },
+    [266862] = { tameable = true, family = "Boar" },
+    [267304] = { tameable = true, family = "Tallstrider" },
+    [267305] = { tameable = true, family = "Tallstrider" },
+    [267306] = { tameable = true, family = "Tallstrider" },
     [268831] = { tameable = true, family = "Wolf" },
-    [270664] = { tameable = true, family = "Spider" },
+    [270664] = { tameable = true, family = "Spider", lines = { "Specialization: Default", "Diet: Meat" } },
     [272389] = { tameable = true, family = "Bird of Prey", lines = { "Specialization: Default", "Diet: Meat" } },  -- Marsh Owl
     [277881] = { tameable = true, family = "Bat", lines = { "Specialization: Default", "Diet: Fungus, Fruit" } },  -- Bloodwing Bat
   },
