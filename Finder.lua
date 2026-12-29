@@ -80,18 +80,19 @@ local function trackedScanned()
     return char ~= nil and char.scanned and true or false
 end
 
-local function setLegend()
-    if not (frame and frame.legend) then return end
-    local char, who = BLP.Tracked()
-    if not char then
-        frame.legend:SetText(BLP.L.NO_HUNTER)
-        return
-    end
+-- Legend under the list: what each dot means, and which hunter they are for (nil: this character).
+function Finder.LegendText(char, who)
+    if not char then return BLP.L.NO_HUNTER end
     local g = BLP.DOT_GAP
-    frame.legend:SetText(("%s%s%s%sknown    %s%shigher rank known    %s%supgrade    %s%snot learned    %s%sopen Beast Training"):format(
+    return ("%s%s%sknown    %s%shigher rank known    %s%supgrade    %s%snot learned    %s%sopen Beast Training"):format(
         who and (BLP.L.FOR_HUNTER:format(who) .. ":    ") or "",
         BLP.DotString("known"), g, BLP.DotString("lower"), g, BLP.DotString("upgrade"), g,
-        BLP.DotString("missing"), g, BLP.DotString("unknown"), g))
+        BLP.DotString("missing"), g, BLP.DotString("unknown"), g)
+end
+
+local function setLegend()
+    if not (frame and frame.legend) then return end
+    frame.legend:SetText(Finder.LegendText(BLP.Tracked()))
 end
 
 -- "learned": this hunter knows the rank (green). "learnable": not learned, and the beast is at

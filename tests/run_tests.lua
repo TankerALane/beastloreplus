@@ -623,5 +623,14 @@ local senderStore = {}
 for i = 1, 30 do C.AddReport(senderStore, 1, "bite:1", "S" .. i, nil, i) end
 check(C.SenderCount(senderStore[1].sigs["bite:1"]) <= 10, "sender cap holds")
 
+-- Ability Finder legend (format arguments match, with and without a named hunter)
+do
+    local okA, a = pcall(BLP.Finder.LegendText, {}, nil)
+    check(okA and type(a) == "string" and a:find("open Beast Training", 1, true) ~= nil, "Finder legend builds")
+    local okB, b = pcall(BLP.Finder.LegendText, {}, "Tarahawk")
+    check(okB and type(b) == "string" and b:find("Tarahawk", 1, true) ~= nil, "Finder legend names the hunter")
+    check(BLP.Finder.LegendText(nil) == BLP.L.NO_HUNTER, "Finder legend without a hunter")
+end
+
 print(("%d passed, %d failed (%d abilities, %d beasts)"):format(passes, failures, nAbilities, nBeasts))
 os.exit(failures == 0 and 0 or 1)

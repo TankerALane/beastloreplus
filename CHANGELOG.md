@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed a Lua error (Finder.lua:91) that stopped the Ability Finder from opening or refreshing since 1.0.6.
 - Ornery Galestrider is listed in Zephras Isle.
 
 ## 1.0.7 (2026-12-18)
